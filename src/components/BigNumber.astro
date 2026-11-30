@@ -1,0 +1,18 @@
+---
+/**
+ * The one number. A single oversized figure beside a headline, short body and one action.
+ * Use once per page at most. The figure must have a source.
+ */
+import Button from './Button.astro';
+interface Props { value: string; label: string; title: string; body: string; cta: string; href: string; external?: boolean; source: string }
+const { value, label, title, body, cta, href, external = false, source } = Astro.props;
+---
+<div class="grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
+  <p class="text-[clamp(9rem,30vw,17rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-red-brand" aria-label={label}>{value}</p>
+  <div>
+    <h2 class="text-h2 max-w-[18ch] text-balance">{title}</h2>
+    <p class="mt-4 max-w-[52ch] text-lead text-stone">{body}</p>
+    <div class="mt-7"><Button href={href} variant="amber" size="lg" external={external} icon={external ? 'ArrowUpRight' : 'ArrowRight'}>{cta}</Button></div>
+    <p class="mt-6 text-small text-stone">{source}</p>
+  </div>
+</div>

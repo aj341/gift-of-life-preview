@@ -1,0 +1,57 @@
+---
+/**
+ * Donate CTA band. Full-width red-700 band (white text passes AAA), oversized outline heart cropped off the right edge.
+ * tone red: donations. tone amber: "Register with DonateLife" closers.
+ * With amounts it becomes a quick-give block that hands off to the hosted donation form with ?amount=.
+ */
+import { asset } from '../lib/asset';
+import Button from './Button.astro';
+interface Props {
+  title: string; lead?: string; tone?: 'red' | 'amber'; amounts?: number[]; href: string; cta: string; external?: boolean;
+}
+const { title, lead, tone = 'red', amounts, href, cta, external = false } = Astro.props;
+const red = tone === 'red';
+---
+<section class:list={['band relative isolate overflow-hidden', red ? 'bg-red-700 text-white' : 'bg-amber-brand text-charcoal']}>
+  <img src={asset(red ? 'brand/mark-white.svg' : 'brand/mark-charcoal.svg')} alt="" aria-hidden="true"
+    class="pointer-events-none absolute -right-24 top-1/2 -z-10 w-[560px] max-w-none -translate-y-1/2 opacity-[0.12] md:-right-10 md:w-[720px]" />
+  <div class="wrap grid gap-10 py-section md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center">
+    <div>
+      <h2 class="text-display max-w-[14ch] text-balance">{title}</h2>
+      {lead && <p class="mt-5 max-w-[44ch] text-lead opacity-90">{lead}</p>}
+    </div>
+    {amounts ? (
+      <form class="rounded-card bg-white p-6 text-charcoal shadow-lift md:p-8" action={href} method="get" data-quickgive>
+        <fieldset>
+          <legend class="text-h3">Give once, or every month</legend>
+          <div class="mt-5 grid grid-cols-2 gap-1 rounded-pill bg-cream p-1" role="radiogroup" aria-label="Frequency">
+            {['Once', 'Monthly'].map((f, i) => (
+              <label class="relative">
+                <input type="radio" name="frequency" value={f.toLowerCase()} checked={i === 0} class="peer sr-only" />
+                <span class="flex h-11 cursor-pointer items-center justify-center rounded-pill font-semibold text-stone transition peer-checked:bg-charcoal peer-checked:text-white peer-focus-visible:shadow-[var(--shadow-focus)]">{f}</span>
+              </label>
+            ))}
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {amounts.map((a, i) => (
+              <label class="relative">
+                <input type="radio" name="amount" value={a} checked={i === 1} class="peer sr-only" />
+                <span class="flex h-14 cursor-pointer items-center justify-center rounded-md text-[1.25rem] font-bold ring-2 ring-sand transition peer-checked:bg-red-50 peer-checked:text-red-700 peer-checked:ring-red-600 peer-focus-visible:shadow-[var(--shadow-focus)] hover:ring-charcoal">${a}</span>
+              </label>
+            ))}
+          </div>
+          <label class="mt-3 flex items-center gap-2 rounded-md ring-2 ring-sand focus-within:ring-charcoal">
+            <span class="pl-4 text-[1.25rem] font-bold text-stone">$</span>
+            <input type="number" name="other" min="2" inputmode="numeric" placeholder="Other amount" class="h-14 w-full bg-transparent pr-4 text-body outline-none" />
+          </label>
+        </fieldset>
+        <Button type="submit" variant="primary" size="lg" iconLeft="Heart" full class="mt-5">{cta}</Button>
+        <p class="mt-3 flex items-center justify-center gap-1.5 text-small text-stone">Secure payment. Gifts of $2 or more are tax deductible.</p>
+      </form>
+    ) : (
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <Button href={href} variant={red ? 'amber' : 'secondary'} size="lg" external={external} icon={external ? 'ArrowUpRight' : 'ArrowRight'}>{cta}</Button>
+      </div>
+    )}
+  </div>
+</section>

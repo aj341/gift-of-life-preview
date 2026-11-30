@@ -1,0 +1,26 @@
+---
+/**
+ * Past events gallery. Replaces the 12 separate event pages.
+ * One tile per event: photo, name, year, one line. The first tile is double size.
+ * Tiles open the photo set (lightbox to be added when photo sets are confirmed).
+ */
+import { asset } from '../lib/asset';
+import Icon from './Icon.astro';
+interface Item { name: string; year: string; line: string; image: string; alt: string; count?: number }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<ul class="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[240px] lg:grid-cols-4">
+  {items.map((it, i) => (
+    <li class:list={['group relative overflow-hidden rounded-card bg-charcoal', i === 0 && 'sm:col-span-2 sm:row-span-2']}>
+      <img src={asset(it.image)} alt={it.alt} loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-95 transition-transform duration-500 ease-out-soft group-hover:scale-[1.05]" />
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent"></div>
+      <a href="#" class="absolute inset-0 flex flex-col justify-end p-5 text-white">
+        <span class="mb-2 w-fit rounded-pill bg-amber-brand px-3 py-0.5 text-small font-semibold text-charcoal">{it.year}</span>
+        <span class:list={['font-bold leading-tight', i === 0 ? 'text-h2' : 'text-[1.25rem]']}>{it.name}</span>
+        <span class="mt-1 line-clamp-2 text-small text-white/85">{it.line}</span>
+        {it.count && <span class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-pill bg-charcoal/70 px-2.5 py-1 text-small"><Icon name="Camera" size={16} />{it.count}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

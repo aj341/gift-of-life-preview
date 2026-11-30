@@ -1,0 +1,118 @@
+---
+/**
+ * Board carousel (About us). Every member shares one stage: photo crossfades, name and one-liner swap,
+ * and a rail of faces underneath lets you jump to anyone. Auto-advances, pauses on hover, focus or touch,
+ * swipes on phones. With reduced motion it never auto-advances.
+ * photo: optional. No photo shows a monogram on amber. lowres: small photos sit in a circle (like StoryCard portrait).
+ * signoff: shows an "awaiting sign-off" chip on the one-liner until the member approves it.
+ */
+import { asset } from '../lib/asset';
+import Icon from './Icon.astro';
+interface Member { name: string; role: string; line: string; photo?: string; lowres?: boolean; focus?: string; signoff?: boolean }
+interface Props { members: Member[]; seconds?: number }
+const { members, seconds = 6 } = Astro.props;
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+---
+<div class="gol-board" data-board style={`--dur:${seconds}s`} role="region" aria-roledescription="carousel" aria-label="Board members">
+  <div class="grid items-center gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-16">
+    <!-- Photo stage -->
+    <div class="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-feature bg-amber-brand shadow-lift max-sm:aspect-square max-sm:max-w-none" data-swipe>
+      <img src={asset('brand/mark-charcoal.svg')} alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-12 w-[85%] max-w-none opacity-[0.09]" />
+      {members.map((m, i) => (
+        <div class:list={['gol-slide absolute inset-0', i === 0 && 'is-on']} data-photo={i} aria-hidden={i === 0 ? undefined : 'true'}>
+          {m.photo && !m.lowres ? (
+            <img src={asset(m.photo)} alt={`${m.name}`} loading={i === 0 ? 'eager' : 'lazy'} class="h-full w-full object-cover" style={`object-position:${m.focus ?? '50% 20%'}`} />
+          ) : m.photo ? (
+            <div class="flex h-full items-center justify-center"><img src={asset(m.photo)} alt={m.name} loading="lazy" class="aspect-square w-[58%] rounded-pill object-cover ring-[6px] ring-white shadow-lift" /></div>
+          ) : (
+            <div class="flex h-full flex-col items-center justify-center gap-4">
+              <span class="flex aspect-square w-[52%] items-center justify-center rounded-pill bg-charcoal text-[clamp(3rem,10vw,5.5rem)] font-extrabold tracking-tight text-amber-brand ring-[6px] ring-white">{initials(m.name)}</span>
+              <span class="rounded-pill bg-white/90 px-3 py-1 text-small font-medium">Photo to come</span>
+            </div>
+          )}
+        </div>
+      ))}
+      <span class="absolute left-4 top-4 rounded-pill bg-white px-3 py-1 text-small font-semibold tabular-nums" aria-hidden="true"><span data-count>1</span> / {members.length}</span>
+    </div>
+
+    <!-- Words -->
+    <div>
+      <div class="grid" aria-live="polite">
+        {members.map((m, i) => (
+          <div class:list={['gol-copy [grid-area:1/1]', i === 0 && 'is-on']} data-copy={i} aria-hidden={i === 0 ? undefined : 'true'}>
+            <p class="inline-flex rounded-pill bg-charcoal px-3.5 py-1 text-small font-semibold text-white">{m.role}</p>
+            <h3 class="mt-4 text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">{m.name}</h3>
+            <p class="mt-3 max-w-[38ch] text-lead text-stone">{m.line}</p>
+            {m.signoff && <p class="mt-3 inline-flex items-center gap-1.5 rounded-pill bg-amber-100 px-3 py-1 text-small font-medium text-amber-800"><Icon name="PenLine" size={16} />Awaiting {m.name.split(' ')[0]}'s sign-off</p>}
+          </div>
+        ))}
+      </div>
+
+      <!-- Controls: progress, arrows, faces -->
+      <div class="mt-6 flex items-center gap-3">
+        <button type="button" class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-pill ring-2 ring-charcoal transition-colors hover:bg-charcoal hover:text-white" data-prev><Icon name="ArrowLeft" size={20} label="Previous board member" /></button>
+        <button type="button" class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-pill bg-charcoal text-white transition-colors hover:bg-red-600" data-next><Icon name="ArrowRight" size={20} label="Next board member" /></button>
+        <div class="ml-2 h-1 flex-1 overflow-hidden rounded-pill bg-sand" aria-hidden="true"><span class="gol-bar block h-full origin-left bg-red-600" data-bar></span></div>
+      </div>
+      <ul class="-mx-1 mt-6 flex gap-1.5 overflow-x-auto sm:gap-2 px-1 py-1 [scrollbar-width:none]" aria-label="Choose a board member">
+        {members.map((m, i) => (
+          <li class="shrink-0">
+            <button type="button" data-dot={i} aria-label={`${m.name}, ${m.role}`} aria-current={i === 0 ? 'true' : undefined}
+              class="gol-face block h-11 w-11 overflow-hidden sm:h-14 sm:w-14 rounded-pill bg-amber-brand opacity-55 ring-2 ring-transparent ring-offset-2 ring-offset-cream transition hover:opacity-100 md:h-16 md:w-16">
+              {m.photo ? <img src={asset(m.photo)} alt="" loading="lazy" class="h-full w-full object-cover" style={`object-position:${m.focus ?? '50% 20%'}`} />
+                : <span class="flex h-full w-full items-center justify-center bg-charcoal text-small font-bold text-amber-brand">{initials(m.name)}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .gol-slide { opacity: 0; transform: scale(1.04); transition: opacity 0.7s var(--ease-out-soft), transform 1.2s var(--ease-out-soft); }
+  .gol-slide.is-on { opacity: 1; transform: none; }
+  .gol-copy { opacity: 0; transform: translateY(14px); visibility: hidden; transition: opacity 0.45s ease, transform 0.6s var(--ease-out-soft), visibility 0s 0.45s; }
+  .gol-copy.is-on { opacity: 1; transform: none; visibility: visible; transition-delay: 0.12s, 0.12s, 0s; }
+  .gol-face[aria-current='true'] { opacity: 1; --tw-ring-color: var(--color-red-600); }
+  .gol-bar { transform: scaleX(0); }
+  .gol-board.is-running .gol-bar { animation: gol-fill var(--dur) linear forwards; }
+  .gol-board.is-paused .gol-bar { animation-play-state: paused; }
+  @keyframes gol-fill { to { transform: scaleX(1); } }
+</style>
+<script is:inline>
+{
+  document.querySelectorAll('[data-board]').forEach((root) => {
+    const photos = [...root.querySelectorAll('[data-photo]')], copies = [...root.querySelectorAll('[data-copy]')], dots = [...root.querySelectorAll('[data-dot]')];
+    const bar = root.querySelector('[data-bar]'), count = root.querySelector('[data-count]');
+    const n = photos.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null, held = false;
+    const show = (k) => {
+      i = (k + n) % n;
+      [photos, copies].forEach((set) => set.forEach((el, j) => { el.classList.toggle('is-on', j === i); j === i ? el.removeAttribute('aria-hidden') : el.setAttribute('aria-hidden', 'true'); }));
+      dots.forEach((d, j) => j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      dots[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      count.textContent = i + 1;
+      restart();
+    };
+    const restart = () => {
+      clearTimeout(timer); root.classList.remove('is-running'); void bar.offsetWidth;
+      if (still || held || !visible) return;
+      root.classList.add('is-running');
+      timer = setTimeout(() => show(i + 1), parseFloat(getComputedStyle(root).getPropertyValue('--dur')) * 1000);
+    };
+    const hold = (on) => { held = on; root.classList.toggle('is-paused', on); if (on) clearTimeout(timer); else restart(); };
+    root.querySelector('[data-next]').addEventListener('click', () => show(i + 1));
+    root.querySelector('[data-prev]').addEventListener('click', () => show(i - 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => show(j)));
+    root.addEventListener('mouseenter', () => hold(true)); root.addEventListener('mouseleave', () => hold(false));
+    root.addEventListener('focusin', () => hold(true)); root.addEventListener('focusout', () => hold(false));
+    let x0 = null;
+    const stage = root.querySelector('[data-swipe]');
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+    let visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; restart(); }, { threshold: 0.35 }).observe(root);
+  });
+}
+</script>

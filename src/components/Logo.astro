@@ -1,0 +1,14 @@
+---
+/**
+ * Logo. Traced from the 3250px PNG master (30 Nov 2026).
+ * variant: full-colour (white/cream grounds), reversed (charcoal or photo), white (red bands), charcoal (amber bands)
+ * Never put the full-colour logo on amber: the amber heart disappears.
+ */
+import { asset } from '../lib/asset';
+interface Props { variant?: 'full-colour' | 'reversed' | 'white' | 'charcoal'; mark?: boolean; class?: string; width?: number }
+const { variant = 'full-colour', mark = false, class: cls = '', width } = Astro.props;
+const file = `brand/${mark ? 'mark' : 'logo'}-${variant}.svg`;
+const ratio = mark ? 1480 / 1133 : 2870 / 1133;
+---
+<img src={asset(file)} alt={mark ? 'Gift of Life' : 'Gift of Life Foundation'} class={cls}
+  width={width} height={width ? Math.round(width / ratio) : undefined} />

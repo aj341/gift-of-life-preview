@@ -1,0 +1,47 @@
+---
+/**
+ * Family consent, shown as people. Two rows of ten: 8 lit when the person was registered, 4 when the family didn't know.
+ * Lights up one by one when scrolled into view; static for no-JS and reduced motion.
+ */
+import Icon from './Icon.astro';
+const rows = [
+  { label: 'You were registered', yes: 8, tone: 'bg-amber-brand text-charcoal', big: '8 in 10' },
+  { label: "Your family didn't know", yes: 4, tone: 'bg-red-600 text-white', big: '4 in 10' },
+];
+---
+<div class="gol-consent rounded-feature bg-white/5 p-6 ring-1 ring-white/10 md:p-8" data-consent>
+  <p class="text-small font-semibold text-white/70">How often families say yes to donation</p>
+  <div class="mt-6 space-y-8">
+    {rows.map((r) => (
+      <div>
+        <div class="flex items-baseline justify-between gap-4">
+          <p class="font-semibold">{r.label}</p>
+          <p class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-tight">{r.big}</p>
+        </div>
+        <ol class="mt-4 grid grid-cols-10 gap-1.5 sm:gap-2" aria-label={`${r.big} families say yes`}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <li class:list={['gol-dot flex aspect-square items-center justify-center rounded-pill', i < r.yes ? r.tone : 'bg-white/10 text-white/30']} style={`--i:${i}`} aria-hidden="true">
+              <Icon name="UserRound" size={18} strokeWidth={2.5} class="w-[58%] h-auto" />
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+  <p class="mt-6 text-small text-white/55">Source: DonateLife, 2026 facts and 2025 data summary.</p>
+</div>
+<style>
+  .gol-consent.is-armed .gol-dot { transform: scale(0.4); opacity: 0; }
+  .gol-consent .gol-dot { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; transition-delay: calc(var(--i) * 90ms); }
+  .gol-consent.is-on .gol-dot { transform: none; opacity: 1; }
+</style>
+<script is:inline>
+{
+  document.querySelectorAll('[data-consent]').forEach((el) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    el.classList.add('is-armed');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-on'); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+  });
+}
+</script>

@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import SiteHeaderOverlay from '../components/SiteHeaderOverlay.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Tbc from '../components/contact/Tbc.astro';
+import { asset } from '../lib/asset';
+import { to, ticketsPage, donateHref, email, social } from '../data/site';
+const shortcuts = [
+  { icon: 'Ticket', title: 'Golf day tickets', line: 'Teams, singles and carts.', href: ticketsPage },
+  { icon: 'Handshake', title: 'Sponsorship', line: 'Holes, packages, partnerships.', href: to('sponsorship/') },
+  { icon: 'HeartHandshake', title: 'Donate', line: 'One-off, monthly or workplace.', href: donateHref },
+];
+---
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact us | Gift of Life Foundation</title>
+  <meta name="description" content="Get in touch with the Gift of Life Foundation." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#251F21" />
+  <Fonts />
+</head>
+<body id="top">
+  <SiteHeaderOverlay current="Contact us" />
+  <main>
+    <!-- Compact hero: contact is a utility page, so the form sits one thumb-scroll away. -->
+    <section class="relative isolate overflow-hidden bg-charcoal text-white">
+      <img src={asset('img/golf-2021-team.jpg')} alt="" class="absolute inset-0 -z-20 h-full w-full object-cover [object-position:50%_40%]" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/70 via-charcoal/55 to-charcoal/90"></div>
+      <div class="band wrap pt-36 pb-14 md:pt-44 md:pb-20">
+        <p class="inline-flex rounded-pill bg-charcoal/25 px-4 py-1.5 text-small font-semibold ring-1 ring-white/40 backdrop-blur-md">Contact us</p>
+        <h1 class="mt-5 max-w-[14ch] text-balance text-display-xl">Let's talk.</h1>
+        <p class="mt-4 max-w-[38ch] text-lead font-medium text-white/90">Tickets, sponsorship or a story to share. We read every message.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="#message" size="lg" variant="amber" icon="ArrowDown">Send a message</Button>
+          <Button href={`mailto:${email}`} size="lg" variant="outline" onDark icon="Mail">Email us</Button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band bg-cream py-10 md:py-12">
+      <div class="wrap grid gap-3 sm:grid-cols-3">
+        {shortcuts.map((s) => (
+          <a href={s.href} class="group flex items-center gap-4 rounded-card bg-white p-5 shadow-lift transition hover:-translate-y-0.5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-pill bg-amber-brand text-charcoal"><Icon name={s.icon} size={22} /></span>
+            <span class="min-w-0 flex-1"><span class="block font-semibold">{s.title}</span><span class="block text-small text-stone">{s.line}</span></span>
+            <Icon name="ArrowRight" size={20} class="text-red-600 transition group-hover:translate-x-1" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="message" class="band scroll-mt-24 py-section">
+      <div class="wrap">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end">
+         <div>
+          <h2 class="text-h2">Say hello.</h2>
+          <p class="mt-3 text-lead text-stone">We're volunteers, so give us a day or two to reply.</p>
+          </div>
+          <ul class="grid gap-5 sm:grid-cols-3">
+            <li class="flex gap-4"><Icon name="Mail" size={22} class="mt-0.5 text-red-600" /><div><p class="text-small font-semibold uppercase tracking-wide text-stone">Email</p><a href={`mailto:${email}`} class="font-semibold text-red-600 underline decoration-2 underline-offset-4">{email}</a></div></li>
+            <li class="flex gap-4"><Icon name="Phone" size={22} class="mt-0.5 text-red-600" /><div><p class="text-small font-semibold uppercase tracking-wide text-stone">Phone</p><Tbc note="Phone number to confirm"><span class="font-semibold">02 0000 0000</span></Tbc></div></li>
+            <li class="flex gap-4"><Icon name="MapPin" size={22} class="mt-0.5 text-red-600" /><div><p class="text-small font-semibold uppercase tracking-wide text-stone">Post</p><Tbc note="Postal address to confirm"><span class="font-semibold">PO Box 000, Sydney NSW 2000</span></Tbc></div></li>
+          </ul>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <p class="mr-1 text-small font-semibold uppercase tracking-wide text-stone">Follow along</p>
+            <Button href={social.instagram.href} variant="outline" external icon="Instagram">Instagram</Button>
+            <Button href={social.facebook.href} variant="outline" external icon="Facebook">Facebook</Button>
+        </div>
+        <div class="mt-10"><ContactForm /></div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <MobileActionBar ticketsHref={ticketsPage} />
+</body>
+</html>

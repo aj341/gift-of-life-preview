@@ -1,0 +1,201 @@
+---
+/**
+ * About us page mockup (board review). Mission first, then proof in numbers, the board in one animated section,
+ * and "Living proof" (renamed from True stories). News & media has moved out to its own page.
+ * Figures marked Placeholder or To confirm are not real yet.
+ */
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import { asset } from '../lib/asset';
+import SiteHeaderOverlay from '../components/SiteHeaderOverlay.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import HeroCinematic from '../components/HeroCinematic.astro';
+import SponsorMarquee from '../components/SponsorMarquee.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import CountUp from '../components/CountUp.astro';
+import StoryCard from '../components/StoryCard.astro';
+import BoardCarousel from '../components/BoardCarousel.astro';
+import DonateBand from '../components/DonateBand.astro';
+import { donateLife, donateHref } from '../data/site';
+
+const jump = [['#mission', 'Our mission'], ['#board', 'Our board'], ['#stories', 'Living proof']];
+
+const how = [
+  { icon: 'Flag', title: 'We bring people together', line: 'Our Charity Golf Challenge puts organ donation on the agenda for a whole day.' },
+  { icon: 'Megaphone', title: 'We put faces to it', line: 'Organ ambassadors from sport and business help carry the message.' },
+  { icon: 'UserPlus', title: 'We send people to sign up', line: 'Everything we do points to DonateLife, the official register.' },
+];
+
+const stats: { to: number; prefix?: string; suffix?: string; label: string; flag?: string; tone: string }[] = [
+  { to: 48500, prefix: '$', label: 'raised at the 2026 Charity Golf Challenge', flag: 'Placeholder', tone: 'text-amber-brand' },
+  { to: 100, suffix: '%', label: 'of event proceeds go to the cause', flag: 'To confirm', tone: 'text-red-brand' },
+  { to: 15, suffix: '+', label: 'years getting Australians talking, since 2010', tone: 'text-white' },
+  { to: 0, prefix: '$', label: 'paid to our board. Every one of them volunteers', flag: 'To confirm', tone: 'text-white' },
+];
+
+const board = [
+  { name: 'Phil Pike', role: 'Founder and Chairman', line: 'Received a kidney in 2004 and started the Foundation to say thank you.', photo: 'img/phil-avatar.jpg', lowres: true, signoff: true },
+  { name: 'John Brown', role: 'Director', line: 'Chartered accountant, 24 years a KPMG partner, now on the ATO Audit and Risk Committee.', photo: 'img/person-John-Brown.jpg', signoff: true },
+  { name: 'Sam Skontos', role: 'Director', line: 'Engineer turned telco leader who launched Virgin Mobile in Australia.', photo: 'img/person-sam-skontos-gift-of-life-foundation.jpg', focus: '50% 25%', signoff: true },
+  { name: 'Peter McKeon', role: 'Director', line: 'CEO of Excelsia College, and formerly ran Sony Mobile across Oceania.', photo: 'img/person-Peter-McKeon-1.jpg', signoff: true },
+  { name: 'Stuart Bird', role: 'Director', line: 'Founder of Gyrfalcon Consulting, formerly Managing Director at Optus Wholesale.', photo: 'img/person-Stuart-Bird.jpg', focus: '50% 15%', signoff: true },
+  { name: 'Nathan Azouz', role: 'Director', line: 'At Google in Sydney, and here to make a difference close to home.', photo: 'img/person-Nathan-Azouz.jpg', signoff: true },
+  { name: 'Iain Armitage', role: 'Director', line: 'CEO of AG Consulting, advising construction companies on business and projects.', signoff: true },
+];
+
+const stories = [
+  { title: "Pikey's Story", intro: 'Our founder on the kidney transplant that started it all.', image: 'img/phil-avatar.jpg', imageAlt: 'Phil Pike, founder of the Gift of Life Foundation' },
+  { title: 'Lachlan Keller with Aunty Amanda', intro: "Lachlan's liver transplant, and the family who waited with him.", image: 'img/story-lachlan.jpg', imageAlt: 'Lachlan and his Aunty Amanda laughing together with a guitar' },
+  { title: 'Meet A Future Olympian', intro: "Liam King's liver transplant, and what came next in the pool.", image: 'img/story-liam.jpg', imageAlt: 'Liam King in his swimming goggles, flexing with his medals' },
+  { title: 'My husband, my hero.', intro: 'Janelle Carter on her husband Mark, an organ donor.', image: 'img/story-janelle.jpg', imageAlt: 'Janelle Carter smiling with her baby on her lap' },
+];
+import { to, ticketsPage } from '../data/site';
+---
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gift of Life About Us</title>
+  <meta name="description" content="About us page mockup for the new Gift of Life Foundation website: our mission, our board and living proof." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#251F21" />
+  <Fonts />
+</head>
+<body id="top">
+  <SiteHeaderOverlay current="About us" />
+  <main>
+    <HeroCinematic eyebrow="About us" title="We're here because someone said yes."
+      lead="A volunteer-run Australian charity getting more people on the organ donor register, and talking about it."
+      image="img/hero-golf-line.jpg" imageAlt="The Charity Golf Challenge field lined up along the first tee, watching a golfer tee off"
+      focus="50% 12%" focusMobile="38% 8%">
+      <Button href="#mission" size="lg" variant="amber" icon="ArrowDown">Our mission</Button>
+      <nav slot="foot" aria-label="On this page" class="band">
+        <ul class="-mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] sm:justify-center">
+          {jump.map(([h, l], i) => (
+            <li class="shrink-0"><a href={h} class="inline-flex h-11 items-center gap-2 rounded-pill bg-charcoal/30 px-4 text-small font-semibold ring-1 ring-white/30 backdrop-blur-md hover:bg-white hover:text-charcoal"><span class="text-amber-brand">0{i + 1}</span>{l}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </HeroCinematic>
+
+    <!-- 01 Mission: the priority -->
+    <section id="mission" class="band scroll-mt-24 py-section">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-20">
+        <div>
+          <p class="flex items-center gap-4">
+            <span class="text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-none tracking-[-0.05em] text-red-brand">01</span>
+            <span class="rounded-pill bg-charcoal px-3.5 py-1 text-small font-semibold text-white">Our mission</span>
+          </p>
+          <h2 class="mt-5 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-balance">More donors. <span class="text-red-600">More second chances.</span></h2>
+          <p class="mt-6 max-w-[40ch] text-lead text-stone">Get more Australians on the organ donor register, and talking to their families about it. That's it. That's the whole job.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href={donateLife} variant="primary" size="lg" external icon="ArrowUpRight">Register with DonateLife</Button>
+            <Button href={donateHref} variant="outline" size="lg" iconLeft="Heart">Support the mission</Button>
+          </div>
+        </div>
+        <div class="relative sm:pb-16">
+          <img src={asset('img/golf-2024-founders.jpg')} alt="Two Gift of Life supporters in organ donor polo shirts at the 2024 Charity Golf Challenge" loading="lazy" class="aspect-[4/3] w-full rounded-feature object-cover" />
+          <figure class="relative mx-4 -mt-16 rounded-card bg-charcoal p-5 text-white shadow-lift sm:absolute sm:bottom-0 sm:-left-6 sm:mx-0 sm:mt-0 sm:max-w-[420px] md:p-6">
+            <Icon name="Quote" size={28} class="text-amber-brand" />
+            <blockquote class="mt-2 text-[0.9375rem] leading-relaxed text-white/90">“This has been a passion of mine since I received my gift of life in 2004. It came from an unselfish, anonymous Australian, who generously donated their organs and I was lucky enough to be a suitable match for one of their kidneys.”</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <img src={asset('img/phil-avatar.jpg')} alt="" class="h-11 w-11 rounded-pill object-cover ring-2 ring-white/20" />
+              <span><span class="block font-semibold">Phil Pike</span><span class="block text-small text-white/70">Founder and Chairman</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why it matters, in one breath, then how we do it -->
+    <section class="band bg-cream py-section" aria-labelledby="why-title">
+      <div class="wrap">
+        <p id="why-title" class="max-w-[22ch] text-[clamp(1.9rem,4.4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-balance">
+          Around <span class="text-red-600">2,000 Australians</span> are waiting for a transplant. Often what stands in the way isn't medicine. <span class="text-stone">It's a conversation that never happened.</span>
+        </p>
+        <ul class="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
+          {how.map((h, i) => (
+            <li class="relative overflow-hidden rounded-card bg-white p-6 shadow-card md:p-7">
+              <span class="absolute -right-1 -top-5 text-[7rem] font-extrabold leading-none text-charcoal/[0.05]" aria-hidden="true">{i + 1}</span>
+              <span class:list={['flex h-12 w-12 items-center justify-center rounded-pill', ['bg-amber-brand text-charcoal', 'bg-charcoal text-white', 'bg-red-600 text-white'][i]]}><Icon name={h.icon} size={24} /></span>
+              <h3 class="mt-5 text-h3">{h.title}</h3>
+              <p class="mt-1 text-stone">{h.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Proof in numbers + sponsors -->
+    <section class="relative isolate overflow-hidden bg-charcoal pt-section pb-10 text-white md:pb-14" aria-labelledby="impact-title">
+      <div class="pointer-events-none absolute -left-[20%] top-0 -z-10 h-full w-[70%] rounded-full bg-red-700/30 blur-[140px]" aria-hidden="true"></div>
+      <div class="band">
+        <div class="wrap">
+          <p class="text-small font-semibold text-amber-brand">Where it goes</p>
+          <h2 id="impact-title" class="mt-2 max-w-[18ch] text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.03em]">Every dollar works for the cause.</h2>
+          <dl class="mt-10 grid gap-px overflow-hidden rounded-feature bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map((s) => (
+              <div class="flex flex-col bg-charcoal p-7 md:p-8">
+                <dt class="order-2 mt-3 text-white/75">{s.label}</dt>
+                <dd class:list={['order-1 text-[clamp(3rem,4.6vw,4.25rem)] font-extrabold leading-none tracking-tight', s.tone]}><CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} /></dd>
+                {s.flag && <span class="order-3 mt-4 w-fit rounded-pill border border-dashed border-amber-brand/70 px-2.5 py-0.5 text-[0.75rem] font-semibold uppercase tracking-wide text-amber-brand">{s.flag}</span>}
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <div class="mt-14"><SponsorMarquee label="Made possible by our sponsors" /></div>
+    </section>
+
+    <!-- 02 Board -->
+    <section id="board" class="band scroll-mt-24 bg-cream py-section">
+      <div class="wrap">
+        <div class="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="flex items-center gap-4">
+              <span class="text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-none tracking-[-0.05em] text-red-brand">02</span>
+              <span class="rounded-pill bg-charcoal px-3.5 py-1 text-small font-semibold text-white">Our board</span>
+            </p>
+            <h2 class="mt-5 text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.03em]">Volunteers, every one.</h2>
+          </div>
+          <p class="max-w-[36ch] text-lead text-stone">They give their time, skills and networks so every dollar goes further.</p>
+        </div>
+        <BoardCarousel members={board} />
+        <p class="mt-12 border-t border-sand pt-6 text-stone"><span class="font-semibold text-charcoal">Patrons</span> &nbsp;The Hon. Laurie Brereton &middot; The Hon. Deidre Grusovin</p>
+      </div>
+    </section>
+
+    <!-- 03 Living proof (was True stories) -->
+    <section id="stories" class="band scroll-mt-24 py-section">
+      <div class="wrap">
+        <div class="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="flex items-center gap-4">
+              <span class="text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-none tracking-[-0.05em] text-red-brand">03</span>
+              <span class="rounded-pill bg-charcoal px-3.5 py-1 text-small font-semibold text-white">Living proof</span>
+            </p>
+            <h2 class="mt-5 max-w-[16ch] text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.03em]">They're here because someone said yes.</h2>
+          </div>
+          <p class="max-w-[36ch] text-lead text-stone">Organ donation works. These families lived it, and tell it in their own words.</p>
+        </div>
+        <div class="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--spacing-gutter)] pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-5">
+          {stories.map((s) => <div class="flex w-[78%] shrink-0 snap-start sm:w-auto"><StoryCard {...s} href="#stories" tag="Living proof" portrait /></div>)}
+        </div>
+        <div class="mt-10 flex flex-col items-start gap-4 rounded-card bg-amber-100 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+          <p class="text-h3">Have a story to share? We'd love to hear it.</p>
+          <Button href={to('contact/')} variant="secondary" icon="ArrowRight">Share your story</Button>
+        </div>
+      </div>
+    </section>
+
+    <div id="donate" class="scroll-mt-20">
+      <DonateBand title="Help more Australians say yes." lead="Your donation keeps organ donation in the conversation, so more people register and more families know what their loved ones wanted." amounts={[25, 50, 100, 250]} href={donateHref} cta="Donate now" />
+    </div>
+  </main>
+  <SiteFooter />
+  <MobileActionBar ticketsHref={ticketsPage} />
+  <p class="band bg-charcoal pb-4 text-center text-small text-white/50 lg:pb-6">Mockup for board review. Figures marked Placeholder or To confirm are not final. Board one-liners need each member's sign-off.</p>
+</body>
+</html>

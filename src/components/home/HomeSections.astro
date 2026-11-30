@@ -1,0 +1,108 @@
+---
+/** Home page body (everything under the hero), shared by Home option A and B. */
+import Button from '../Button.astro';
+import EventCard from '../EventCard.astro';
+import ImpactSeven from '../ImpactSeven.astro';
+import WaysToHelp from '../WaysToHelp.astro';
+import FounderIntro from '../FounderIntro.astro';
+import StoryCard from '../StoryCard.astro';
+import SponsorStrip from '../SponsorStrip.astro';
+import DonateBand from '../DonateBand.astro';
+import SocialFeed from '../SocialFeed.astro';
+import { donateLife, donateHref } from '../../data/site';
+import { sponsors } from '../../data/sponsors';
+interface Props { showSponsors?: boolean }
+const { showSponsors = true } = Astro.props;
+const tickets = 'https://events.humanitix.com/';
+
+const stories = [
+  { title: "Pikey's Story", intro: 'Our founder on the kidney transplant that started it all.', image: 'img/phil-avatar.jpg', imageAlt: 'Phil Pike, founder of the Gift of Life Foundation' },
+  { title: 'Lachlan Keller with Aunty Amanda', intro: "Lachlan's liver transplant, and the family who waited with him.", image: 'img/story-lachlan.jpg', imageAlt: 'Lachlan and his Aunty Amanda laughing together with a guitar' },
+  { title: 'Meet A Future Olympian', intro: "Liam King's liver transplant, and what came next in the pool.", image: 'img/story-liam.jpg', imageAlt: 'Liam King in his swimming goggles, flexing with his medals' },
+  { title: 'My husband, my hero.', intro: 'Janelle Carter on her husband Mark, an organ donor.', image: 'img/story-janelle.jpg', imageAlt: 'Janelle Carter smiling with her baby on her lap' },
+];
+
+const posts = [
+  { image: 'img/golf-2021-selfie.jpg', alt: 'Golfers taking a selfie on the course', caption: 'What a day on the green. Thank you to every team who came out for the Charity Golf Challenge.', network: 'Instagram' as const },
+  { image: 'img/ambassadors.jpg', alt: 'Two rugby league players in Gift of Life jerseys', caption: 'Our organ ambassadors wearing the heart with pride.', network: 'Facebook' as const },
+  { image: 'img/golf-putt.jpg', alt: 'A golfer lining up a putt', caption: 'Concentration face. Hole 7, St Michael’s.', network: 'Instagram' as const },
+  { image: 'img/golf-2021-polos.jpg', alt: 'Four supporters in polo shirts', caption: 'Team photo before the shotgun start.', network: 'Instagram' as const },
+  { image: 'img/gloves-heart.jpg', alt: 'Gloved hands making a heart shape', caption: 'DonateLife Week: one minute to register, one conversation to make it count.', network: 'Facebook' as const },
+  { image: 'img/golf-group-flags.jpg', alt: 'The whole golf day field gathered on the green', caption: 'The whole crew. See you next year.', network: 'Instagram' as const },
+];
+import { to } from '../../data/site';
+---
+    <!-- 1. Sell tickets -->
+    <section id="event" class="band scroll-mt-24 bg-cream py-section">
+      <div class="wrap">
+        <div class="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-small font-semibold text-red-600">Next event</p>
+            <h2 class="mt-2 text-h2">Grab a team. Tickets are on sale.</h2>
+          </div>
+          <Button href={to('events/')} variant="link">All events</Button>
+        </div>
+        <EventCard eyebrow="2027 Gift of Life Charity Golf Challenge" title="Swing for a cause."
+          day="24" month="Feb" dateLong="Wednesday 24 February 2027" venue="St Michael's Golf Club, Little Bay, Sydney"
+          facts={[{ icon: 'Clock', label: '11:30am registration and lunch, 12:30pm shotgun start' }, { icon: 'Users', label: 'Teams of four, or come solo and we’ll team you up' }]}
+          blurb="Corporate team, group of mates or flying solo, there's a spot for you. A round of Ambrose, a long lunch, good company and a day that helps more Australians register as organ donors."
+          includes={['Ambrose golf', 'Golf cart', 'Shirt and cap', 'Pre-golf lunch', 'On-course drinks', 'Post-golf food and prizes']}
+          image="img/golf-wedge.jpg" imageAlt="A wedge and golf ball on freshly cut grass" ticketsHref={tickets} price="From $325 per person" status="Tickets on sale" />
+      </div>
+    </section>
+
+    <!-- 2. Get people registered: the one number -->
+    <ImpactSeven href={donateLife} source="Source: DonateLife, 2026 facts and 2025 data summary." />
+
+    <!-- 3. Three ways to help -->
+    <section class="band py-section">
+      <div class="wrap">
+        <WaysToHelp title="Three ways to help." lead="Register, play or give. Every one of them gets more Australians talking about organ donation." ways={[
+          { kicker: 'Register', title: 'Become a donor', line: 'One minute online. Then tell your family.', cta: 'Register with DonateLife', href: donateLife, icon: 'UserPlus', tone: 'amber', external: true, image: 'img/ambassadors.jpg', imageAlt: 'Two Gift of Life organ ambassadors in their heart jerseys', focus: '50% 30%' },
+          { kicker: 'Play', title: 'Join us on the green', line: 'Grab a team for the Charity Golf Challenge.', cta: 'Book tickets', href: '#event', icon: 'Flag', tone: 'charcoal', image: 'img/hero-tee-five-m.jpg', imageAlt: 'Five golfers smiling on the tee at St Michael\'s Golf Club', focus: '55% 40%' },
+          { kicker: 'Give', title: 'Fund the conversation', line: 'Your gift helps us reach more Australians.', cta: 'Donate', href: donateHref, icon: 'HandHeart', tone: 'red', image: 'img/golf-2021-selfie.jpg', imageAlt: 'Golfers grinning for a selfie on the course' },
+        ]} />
+      </div>
+    </section>
+
+    <!-- 4. Who we are -->
+    <section id="about" class="band bg-cream py-section">
+      <div class="wrap">
+        <FounderIntro title="Started by someone who received the gift."
+          body="In 2004, our founder Phil Pike received a kidney from an anonymous Australian donor. He started the Gift of Life Foundation to say thank you in the most useful way he could: by getting more Australians to register as organ donors and to talk about it with the people they love."
+          cta="Our story" href={to('about/')} image="img/golf-group-flags.jpg" imageAlt="The Charity Golf Challenge field gathered together on the green"
+          quote="This has been a passion of mine since I received my gift of life in 2004. It came from an unselfish, anonymous Australian, who generously donated their organs and I was lucky enough to be a suitable match for one of their kidneys."
+          by="Phil Pike" role="Founder and Chairman" avatar="img/phil-avatar.jpg" />
+      </div>
+    </section>
+
+    <!-- 5. Living proof -->
+    <section id="stories" class="band py-section">
+      <div class="wrap">
+        <div class="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <div><h2 class="text-h2">Real people. Real second chances.</h2><p class="mt-2 text-lead text-stone">The families behind organ donation, in their own words.</p></div>
+          <Button href={to('about/#stories')} variant="link">Read more stories</Button>
+        </div>
+        <div class="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--spacing-gutter)] pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-5">
+          {stories.map((s) => <div class="flex w-[78%] shrink-0 snap-start sm:w-auto"><StoryCard {...s} href={to('about/#stories')} portrait /></div>)}
+        </div>
+      </div>
+    </section>
+
+    {/* 6. Sponsors (option B shows them in the hero instead) */}
+    {showSponsors && (
+    <section id="sponsorship" class="band border-y border-sand py-14">
+      <div class="wrap"><SponsorStrip sponsors={sponsors} /></div>
+    </section>)}
+
+    <!-- 7. Donations -->
+    <div id="donate" class="scroll-mt-20">
+      <DonateBand title="Help more Australians say yes." lead="Your donation keeps organ donation in the conversation, so more people register and more families know what their loved ones wanted." amounts={[25, 50, 100, 250]} href={donateHref} cta="Donate now" />
+    </div>
+
+    <!-- 8. Social -->
+    <section class="band py-section">
+      <div class="wrap">
+        <SocialFeed title="Follow along." lead="Event photos, news and stories from the community, as it happens." posts={posts} />
+      </div>
+    </section>

@@ -1,0 +1,23 @@
+---
+/**
+ * Stat block. Big numbers, short label, source line underneath.
+ * tone light: white ground, numbers in brand red (passes at this size). tone dark: charcoal ground, amber numbers.
+ * Every figure must have a source in `source`.
+ */
+interface Stat { value: string; unit?: string; label: string }
+interface Props { stats: Stat[]; tone?: 'light' | 'dark'; source?: string; title?: string }
+const { stats, tone = 'light', source, title } = Astro.props;
+const dark = tone === 'dark';
+---
+<div class:list={['rounded-feature p-8 md:p-12', dark ? 'bg-charcoal text-white' : 'bg-cream text-charcoal']}>
+  {title && <h2 class="mb-10 max-w-[22ch] text-h2">{title}</h2>}
+  <dl class="grid gap-10 sm:grid-cols-3 sm:gap-6">
+    {stats.map((s) => (
+      <div class:list={['flex flex-col-reverse gap-3 border-t-[3px] pt-5', dark ? 'border-amber-brand' : 'border-red-brand']}>
+        <dt class:list={['max-w-[22ch] text-body font-medium', dark ? 'text-white/85' : 'text-stone']}>{s.label}</dt>
+        <dd class:list={['text-stat whitespace-nowrap', dark ? 'text-amber-brand' : 'text-red-brand']}>{s.value}{s.unit && <span class="ml-1 text-h2 tracking-tight">{s.unit}</span>}</dd>
+      </div>
+    ))}
+  </dl>
+  {source && <p class:list={['mt-10 text-small', dark ? 'text-white/65' : 'text-stone']}>{source}</p>}
+</div>

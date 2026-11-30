@@ -1,0 +1,17 @@
+---
+/**
+ * Mockup placeholder marker. Wraps a value AJ still has to confirm (date, price, time).
+ * Dashed amber outline plus a small "TBC" tag, so the board can see at a glance what is not final.
+ * Delete the wrapper (keep the text) once the value is confirmed.
+ */
+interface Props { note?: string }
+const { note = 'Placeholder: to be confirmed' } = Astro.props;
+---
+<span class="gol-tbc" title={note}><slot /></span>
+<style is:global>
+  .gol-tbc { position: relative; border-radius: 6px; outline: 2px dashed var(--color-amber-brand); outline-offset: 3px; }
+  .gol-tbc::after { content: "TBC"; position: absolute; top: -0.95em; right: -0.6em; padding: 0 0.4em; border-radius: 999px;
+    background: var(--color-amber-brand); color: var(--color-charcoal); font-size: 0.625rem; font-weight: 700; line-height: 1.6; letter-spacing: 0.04em; }
+  .gol-tbc-off .gol-tbc { outline: none; }
+  .gol-tbc-off .gol-tbc::after { display: none; }
+</style>

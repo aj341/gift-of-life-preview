@@ -1,0 +1,112 @@
+/* Gift of Life Foundation design tokens (v1, 30 Nov 2026)
+   Source of truth for colour, type, spacing, radius and shadow.
+   Tailwind v4 turns every token below into utilities, e.g. bg-red-600, text-display, rounded-card. */
+@import "tailwindcss";
+
+@theme {
+  /* ---------- Colour ---------- */
+  /* Red. Brand red is for the logo, graphics and big display type only.
+     It sits at 4.0:1 on white, so it fails AA for body text and button labels. */
+  --color-red-brand: #fd070c;   /* logo red, unchanged */
+  --color-red-600: #da0010;     /* action red: buttons, links. White text 5.3:1 (AA) */
+  --color-red-700: #b5000a;     /* hover, full-bleed bands with white body text. 7.1:1 (AAA) */
+  --color-red-800: #8c0008;     /* pressed, text on red-50 */
+  --color-red-50: #fff0ef;      /* tint for alerts and selected states */
+
+  /* Amber. A background colour, never text on white (1.9:1). */
+  --color-amber-brand: #fcae05; /* logo amber, unchanged. Charcoal text 8.6:1 */
+  --color-amber-300: #ffd36b;   /* hover on amber, highlights */
+  --color-amber-100: #fff1cc;   /* soft fills, tags */
+  --color-amber-800: #8a5a00;   /* amber-family text on light grounds. 5.9:1 */
+
+  /* Neutrals, warmed toward the brand */
+  --color-charcoal: #251f21;    /* ink and dark bands */
+  --color-charcoal-800: #3a3134;
+  --color-stone: #5c5457;       /* secondary text. Replaces old #7A7A7A (4.3:1, fails) */
+  --color-sand: #e9e1d8;        /* rules and input borders */
+  --color-cream: #fff8ec;       /* alternate section ground */
+  --color-white: #ffffff;
+
+  /* Feedback */
+  --color-success: #1f7a45;
+  --color-focus: #0a5cff;       /* focus ring: blue so it never reads as an error on red */
+
+  /* ---------- Type ---------- */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display-xl: clamp(3rem, 7.2vw, 6rem);       /* 48 to 96: home hero only */
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 800;
+  --text-display: clamp(2.375rem, 5vw, 4rem);         /* 38 to 64: page heroes */
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 800;
+  --text-h2: clamp(1.875rem, 3.4vw, 2.75rem);         /* 30 to 44: section headings */
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.5rem;                                  /* 24: card titles */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 700;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.3125rem);     /* 18 to 21: intros */
+  --text-lead--line-height: 1.55;
+  --text-body: 1.0625rem;                             /* 17: body */
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;                             /* 14: meta, captions. Nothing smaller */
+  --text-small--line-height: 1.5;
+  --text-stat: clamp(3.5rem, 8vw, 6.5rem);            /* 56 to 104: stat numbers */
+  --text-stat--line-height: 0.9;
+  --text-stat--letter-spacing: -0.04em;
+  --text-stat--font-weight: 800;
+
+  /* ---------- Spacing ---------- */
+  /* Tailwind's 4px scale (p-1 = 4px ... p-24 = 96px) plus two layout tokens */
+  --spacing: 0.25rem;
+  --spacing-gutter: max(5vw, 1rem);                    /* side gutter, 16px minimum */
+  --spacing-section: clamp(4rem, 8vw, 7.5rem);         /* 64 to 120 between sections */
+  --container-site: 77.5rem;                           /* 1240px content width */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 0.5rem;     /* 8: inputs, tags */
+  --radius-md: 0.875rem;   /* 14: small cards, images in cards */
+  --radius-card: 1.5rem;   /* 24: cards, panels */
+  --radius-feature: 2.5rem;/* 40: big photo panels, CTA bands */
+  --radius-pill: 999px;    /* buttons, chips */
+
+  /* ---------- Shadow ---------- */
+  /* Used sparingly: the look is flat colour. Shadow means "lifts on hover" or "floats over a photo". */
+  --shadow-xs: 0 1px 2px rgb(37 31 33 / 0.08);
+  --shadow-card: 0 1px 2px rgb(37 31 33 / 0.06), 0 12px 32px -16px rgb(37 31 33 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(37 31 33 / 0.08), 0 24px 48px -20px rgb(37 31 33 / 0.38);
+  --shadow-focus: 0 0 0 3px #ffffff, 0 0 0 6px var(--color-focus);
+
+  /* ---------- Motion ---------- */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body {
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
+  img { display: block; max-width: 100%; height: auto; }
+  * { min-width: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  /* Full-width band with the side gutter inside it */
+  .band { padding-inline: max(5vw, 1rem, env(safe-area-inset-left, 0px)); }
+  .wrap { max-width: var(--container-site); margin-inline: auto; }
+}

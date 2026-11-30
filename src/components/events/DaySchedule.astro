@@ -1,0 +1,28 @@
+---
+/**
+ * "Your day": run sheet as a photo timeline. One real photo per moment.
+ * Phones: vertical line with stacked steps. lg: four columns with the line running across the top.
+ */
+import { asset } from '../../lib/asset';
+import Tbc from './Tbc.astro';
+interface Step { time: string; tbc?: boolean; title: string; line: string; image: string; imageAlt: string; focus?: string }
+interface Props { steps: Step[] }
+const { steps } = Astro.props;
+---
+<ol class="relative grid gap-8 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-[3px] before:rounded-full before:bg-amber-brand lg:grid-cols-4 lg:gap-5 lg:before:bottom-auto lg:before:left-5 lg:before:right-[calc(25%-1.5rem)] lg:before:top-[18px] lg:before:h-[3px] lg:before:w-auto">
+  {steps.map((s, i) => (
+    <li class="relative grid grid-cols-[40px_minmax(0,1fr)] gap-4 lg:block">
+      <span class="relative z-10 flex h-10 w-10 items-center justify-center rounded-pill bg-charcoal text-small font-bold text-amber-brand ring-4 ring-cream lg:mb-5">{i + 1}</span>
+      <div>
+        <div class="overflow-hidden rounded-card bg-white shadow-card">
+          <img src={asset(s.image)} alt={s.imageAlt} loading="lazy" class="aspect-[16/10] w-full object-cover" style={s.focus ? `object-position:${s.focus}` : undefined} />
+          <div class="p-5">
+            <p class="text-small font-semibold text-red-600">{s.tbc === false ? s.time : <Tbc>{s.time}</Tbc>}</p>
+            <h3 class="mt-2 text-[1.25rem] font-bold leading-tight">{s.title}</h3>
+            <p class="mt-1.5 text-stone">{s.line}</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>

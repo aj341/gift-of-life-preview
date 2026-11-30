@@ -1,0 +1,76 @@
+---
+/**
+ * "From our socials": an Instagram profile panel (square grid) beside a Facebook page panel.
+ * Static mockup of the live feeds. Tiles use existing site photos; captions are illustrative.
+ *
+ * LIVE FEEDS SLOT IN HERE:
+ *  - Instagram: replace the <ul data-feed="instagram"> with the Behold (or Elfsight) widget, e.g.
+ *      <behold-widget feed-id="FEED_ID"></behold-widget><script type="module" src="https://w.behold.so/widget.js"></script>
+ *  - Facebook: replace the <div data-feed="facebook"> with the Facebook Page Plugin, e.g.
+ *      <div class="fb-page" data-href="https://www.facebook.com/GiftOfLifeFoundationAU/" data-tabs="timeline" data-width="500"></div>
+ *      plus the SDK script (connect.facebook.net/en_GB/sdk.js). Keep the panel headers and Follow buttons around both.
+ */
+import { asset } from '../../lib/asset';
+import Icon from '../Icon.astro';
+import Button from '../Button.astro';
+import { social } from '../../data/site';
+interface Tile { image: string; alt: string; caption: string; focus?: string }
+interface FbPost { image: string; alt: string; text: string; when: string }
+interface Props { instagram: Tile[]; facebook: FbPost[] }
+const { instagram, facebook } = Astro.props;
+---
+<div class="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
+  {/* Instagram */}
+  <article class="overflow-hidden rounded-card bg-white shadow-lift ring-1 ring-sand">
+    <header class="flex items-center gap-4 p-5 md:p-6">
+      <span class="rounded-full bg-gradient-to-tr from-amber-brand via-red-brand to-[#c13584] p-[3px]">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white p-2"><img src={asset('brand/mark-full-colour.svg')} alt="" class="h-full w-full object-contain" /></span>
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="flex items-center gap-1.5 truncate font-bold">{social.instagram.handle.replace('@', '')}</p>
+        <p class="flex items-center gap-1.5 text-small text-stone"><Icon name="Instagram" size={16} /> Instagram</p>
+      </div>
+      <Button href={social.instagram.href} external variant="primary" iconLeft="Instagram" icon="" class="!hidden sm:!inline-flex">Follow</Button>
+    </header>
+    <ul class="grid grid-cols-3 gap-0.5" data-feed="instagram">
+      {instagram.map((t) => (
+        <li>
+          <a href={social.instagram.href} target="_blank" rel="noopener" class="group relative block aspect-square overflow-hidden bg-sand">
+            <img src={asset(t.image)} alt={t.alt} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={`object-position:${t.focus ?? 'center'}`} />
+            <span class="absolute inset-0 hidden flex-col justify-end bg-gradient-to-t from-charcoal/85 to-transparent p-3 text-small text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:flex">
+              <span class="line-clamp-3">{t.caption}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="p-5 md:p-6">
+      <Button href={social.instagram.href} external variant="primary" size="lg" iconLeft="Instagram" icon="ArrowUpRight" full>Follow on Instagram</Button>
+    </div>
+  </article>
+
+  {/* Facebook */}
+  <article class="overflow-hidden rounded-card bg-white shadow-lift ring-1 ring-sand">
+    <header class="flex items-center gap-4 bg-charcoal p-5 text-white md:p-6">
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white p-2"><img src={asset('brand/mark-full-colour.svg')} alt="" class="h-full w-full object-contain" /></span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-bold">Gift of Life Foundation</p>
+        <p class="flex items-center gap-1.5 text-small text-white/80"><Icon name="Facebook" size={16} /> Facebook</p>
+      </div>
+    </header>
+    <div class="divide-y divide-sand" data-feed="facebook">
+      {facebook.map((p) => (
+        <a href={social.facebook.href} target="_blank" rel="noopener" class="group flex gap-4 p-5 transition-colors hover:bg-cream md:p-6">
+          <img src={asset(p.image)} alt={p.alt} loading="lazy" class="h-24 w-24 shrink-0 rounded-md object-cover md:h-28 md:w-28" />
+          <div class="min-w-0">
+            <p class="text-small font-semibold text-stone">{p.when}</p>
+            <p class="mt-1 line-clamp-3 text-body">{p.text}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="p-5 md:p-6">
+      <Button href={social.facebook.href} external variant="secondary" size="lg" iconLeft="Facebook" icon="ArrowUpRight" full>Follow on Facebook</Button>
+    </div>
+  </article>
+</div>

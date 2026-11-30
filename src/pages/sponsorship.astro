@@ -1,0 +1,104 @@
+---
+/**
+ * Sponsorship page (board review mockup, 30 Nov 2026). One job: make businesses want to back the cause.
+ * Hero, proof band, sponsor wall (#sponsors), golf day tiers (#packages), corporate partnerships (#corporate), give band.
+ * Page-specific components live in components/sponsorship/. Values wrapped in <Tbc> are placeholders AJ will confirm.
+ */
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import SiteHeaderOverlay from '../components/SiteHeaderOverlay.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import HeroCinematic from '../components/HeroCinematic.astro';
+import SponsorMarquee from '../components/SponsorMarquee.astro';
+import Button from '../components/Button.astro';
+import DonateBand from '../components/DonateBand.astro';
+import ProofBand from '../components/sponsorship/ProofBand.astro';
+import SponsorWall from '../components/sponsorship/SponsorWall.astro';
+import SponsorTiers from '../components/sponsorship/SponsorTiers.astro';
+import CorporateBand from '../components/sponsorship/CorporateBand.astro';
+import { to, ticketsPage, donateHref, email } from '../data/site';
+
+// Humanitix hole sponsorship link: placeholder until the event is set up there.
+const humanitix = 'https://events.humanitix.com/'; // TBC: real Humanitix event link
+const ask = (tier: string) => `mailto:${email}?subject=${encodeURIComponent(`${tier} enquiry: Charity Golf Challenge`)}`;
+
+const tiers = [
+  { icon: 'Crown', kicker: 'Naming partner', title: 'Major partner', price: 'Price TBC', priceTbc: true,
+    line: 'Put your name on the whole day.', pointsTbc: true,
+    points: ['Naming rights to the Charity Golf Challenge', 'Logo on all event signage and comms', 'A speaking spot on the day', 'A team of four on the course'],
+    cta: "Let's talk", href: ask('Major partner') },
+  { icon: 'Flag', kicker: 'Hole sponsor', title: 'Own a hole', price: '$990', per: 'to $2,000', featured: true,
+    line: 'Your brand on a tee that every team plays.',
+    points: ['Your signage on your own hole', 'Seen by every team, all day', 'Booked online in minutes'],
+    cta: 'Sponsor a hole', href: humanitix, ctaTbc: true },
+  { icon: 'CarFront', kicker: 'On the move', title: 'Cart sponsor', price: 'Price TBC', priceTbc: true,
+    line: 'Your logo rides the course all afternoon.', pointsTbc: true,
+    points: ['Branding on every golf cart', 'Thanked on the day and online'],
+    cta: 'Enquire', href: ask('Cart sponsor') },
+  { icon: 'UtensilsCrossed', kicker: 'Hospitality', title: 'Lunch and drinks sponsor', price: 'Price TBC', priceTbc: true,
+    line: 'Host the moment everyone gathers.', pointsTbc: true,
+    points: ['Branding at lunch and the bar', 'A thank you from the stage', 'Thanked on the day and online'],
+    cta: 'Enquire', href: ask('Lunch and drinks sponsor') },
+];
+---
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sponsorship | Gift of Life Foundation</title>
+  <meta name="description" content="Back the Gift of Life Charity Golf Challenge or partner with us year-round, and help more Australians say yes to organ donation." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#251F21" />
+  <Fonts />
+</head>
+<body id="top">
+  <SiteHeaderOverlay current="Sponsorship" />
+  <main>
+    <HeroCinematic eyebrow="Sponsorship" title="Back a day that saves lives."
+      lead="Your brand, a great day out, and more Australians saying yes to organ donation."
+      image="img/hero-team-carts.jpg" imageMobile="img/hero-team-carts-m.jpg" imageAlt="A team of golfers standing in front of their golf carts at the Charity Golf Challenge"
+      focus="50% 55%" focusMobile="50% 55%">
+      <Button href="#packages" size="lg" variant="amber" icon="ArrowDown">See packages</Button>
+      <Button href="#talk" size="lg" variant="outline" onDark class="!hidden sm:!inline-flex">Let's talk</Button>
+      <SponsorMarquee slot="foot" label="In good company" />
+    </HeroCinematic>
+
+    <ProofBand source="Source: DonateLife." />
+
+    <section id="sponsors" class="band scroll-mt-24 bg-cream py-section" aria-labelledby="sponsors-title">
+      <div class="wrap">
+        <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-small font-semibold text-red-600">Our sponsors</p>
+            <h2 id="sponsors-title" class="mt-2 max-w-[18ch] text-h2 text-balance">Thank you to the businesses behind us.</h2>
+          </div>
+          <p class="max-w-[36ch] text-stone">They help keep organ donation in the conversation. There's room for one more.</p>
+        </div>
+        <SponsorWall />
+      </div>
+    </section>
+
+    <section id="packages" class="band scroll-mt-24 py-section" aria-labelledby="packages-title">
+      <div class="wrap">
+        <div class="mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-small font-semibold text-red-600">How to sponsor</p>
+            <h2 id="packages-title" class="mt-2 max-w-[18ch] text-h2 text-balance">Pick your spot on the course.</h2>
+            <p class="mt-3 max-w-[48ch] text-lead text-stone">Our one event of the year, the Charity Golf Challenge. Every package funds the cause.</p>
+          </div>
+          <Button href={ticketsPage} variant="link">Golf day details</Button>
+        </div>
+        <SponsorTiers tiers={tiers} />
+        <p class="mt-6 text-small text-stone">Want something different? <a href="#talk" class="font-semibold text-red-600 underline decoration-red-600/30 decoration-2 underline-offset-4 hover:decoration-red-600">We can tailor a package.</a></p>
+      </div>
+    </section>
+
+    <CorporateBand />
+
+    <DonateBand title="Not ready to sponsor? Give today." lead="Every gift keeps organ donation in the conversation, so more families know what their loved ones wanted." amounts={[25, 50, 100, 250]} href={donateHref} cta="Donate now" />
+  </main>
+  <SiteFooter />
+  <MobileActionBar ticketsHref="#packages" ticketsLabel="Sponsor" />
+</body>
+</html>

@@ -1,0 +1,55 @@
+---
+/**
+ * Page hero. Two layouts:
+ *  photo  full-bleed real photo, charcoal gradient at the foot, headline bottom-left (Home, Events, About)
+ *  colour solid brand band with the photo in a rounded panel on the right (Organ Donation, Donate, Sponsorship)
+ * Keep headlines to two lines; the eyebrow is optional and never all caps.
+ */
+import { asset } from '../lib/asset';
+interface Props {
+  layout?: 'photo' | 'colour'; tone?: 'red' | 'amber' | 'charcoal';
+  eyebrow?: string; title: string; lead?: string; image: string; imageAlt: string; size?: 'xl' | 'page'; focus?: string;
+  /** Phone crop and a lighter phone image (keeps faces in frame, saves data) */
+  focusMobile?: string; imageMobile?: string;
+}
+const { layout = 'photo', tone = 'red', eyebrow, title, lead, image, imageAlt, size = 'page', focus = 'center', focusMobile, imageMobile } = Astro.props;
+const tones = {
+  red: 'bg-red-700 text-white', amber: 'bg-amber-brand text-charcoal', charcoal: 'bg-charcoal text-white',
+};
+const titleSize = size === 'xl' ? 'text-display-xl' : 'text-display';
+---
+{layout === 'photo' ? (
+  <section class="relative isolate overflow-hidden bg-charcoal text-white" data-hero>
+    {/* Phones: photo on top, words underneath on charcoal, so faces are never covered. md and up: words over the photo. */}
+    <div class="relative h-[min(56svh,460px)] min-h-[300px] md:absolute md:inset-0 md:-z-10 md:h-auto md:min-h-0">
+      <picture>
+        {imageMobile && <source media="(max-width: 767px)" srcset={asset(imageMobile)} />}
+        <img src={asset(image)} alt={imageAlt} fetchpriority="high" class="absolute inset-0 h-full w-full object-cover [object-position:var(--fpm)] md:[object-position:var(--fp)]" style={`--fp:${focus};--fpm:${focusMobile ?? focus}`} />
+      </picture>
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/0 via-35% to-charcoal/0 md:from-charcoal/90 md:via-charcoal/40 md:via-50%"></div>
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-charcoal/55 via-charcoal/10 to-transparent md:block"></div>
+    </div>
+    <div class="band">
+      <div class="wrap -mt-10 flex flex-col justify-end pb-10 md:mt-0 md:min-h-[min(780px,92svh)] md:pb-16 md:pt-40">
+        {eyebrow && <p class="relative mb-4 inline-flex w-fit rounded-pill bg-amber-brand px-4 py-1.5 text-small font-semibold text-charcoal">{eyebrow}</p>}
+        <h1 class={`${titleSize} max-w-[18ch] text-balance`}>{title}</h1>
+        {lead && <p class="mt-5 max-w-[46ch] text-lead text-white/90">{lead}</p>}
+        <div class="mt-8 flex flex-wrap gap-3"><slot /></div>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class={`band ${tones[tone]}`}>
+    <div class="wrap grid items-center gap-10 py-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:py-20">
+      <div>
+        {eyebrow && <p class={`mb-4 text-small font-semibold ${tone === 'amber' ? 'text-charcoal' : 'text-amber-brand'}`}>{eyebrow}</p>}
+        <h1 class={`${titleSize} max-w-[13ch] text-balance`}>{title}</h1>
+        {lead && <p class="mt-5 max-w-[44ch] text-lead opacity-90">{lead}</p>}
+        <div class="mt-8 flex flex-wrap gap-3"><slot /></div>
+      </div>
+      <div class="relative">
+        <img src={asset(image)} alt={imageAlt} class="aspect-[5/4] w-full rounded-feature object-cover" />
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,83 @@
+---
+/**
+ * "Can I donate?" age check. Type an age or drag the bar. The bar never runs out: hit the end and it keeps stretching.
+ * Whatever you enter, the answer is yes (under 16s: yes, with family consent; online registration opens at 16).
+ */
+import Icon from './Icon.astro';
+---
+<div class="gol-age rounded-feature bg-white p-6 shadow-card md:p-9" data-agecheck>
+  <label for="age-input" class="text-small font-semibold text-stone">How old are you?</label>
+  <div class="mt-2 flex items-end gap-3">
+    <input id="age-input" type="number" inputmode="numeric" min="0" value="42"
+      class="w-[3.2ch] min-w-[2ch] bg-transparent text-[clamp(4rem,10vw,6.5rem)] font-extrabold leading-none tracking-[-0.05em] text-charcoal outline-none [appearance:textfield] focus:text-red-600 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+      aria-describedby="age-answer" data-age-input />
+    <span class="pb-3 text-h3 text-stone">years</span>
+  </div>
+
+  <div class="relative mt-6">
+    <input type="range" min="0" max="100" value="42" step="1" aria-label="Drag to set your age" class="gol-range w-full" data-age-range />
+    <div class="mt-2 flex justify-between text-small font-medium text-stone" aria-hidden="true">
+      <span>0</span><span data-age-mid>50</span><span class="flex items-center gap-1"><span data-age-max>100</span><Icon name="ArrowRight" size={14} /><Icon name="Infinity" size={18} class="text-red-600" /></span>
+    </div>
+    <p class="mt-1 h-5 text-small font-semibold text-red-600 opacity-0 transition-opacity" data-age-stretch>Keep pulling. It doesn't stop.</p>
+  </div>
+
+  <div id="age-answer" class="mt-4 rounded-card bg-red-50 p-5 md:p-6" role="status" aria-live="polite">
+    <p class="gol-yes text-[clamp(3rem,7vw,4.5rem)] font-extrabold leading-none tracking-tight text-red-600" data-age-yes>Yes.</p>
+    <p class="mt-2 text-lead font-medium text-charcoal" data-age-line>You can register right now. It takes about a minute.</p>
+  </div>
+
+  <ul class="mt-6 space-y-2.5">
+    {['Not in perfect health? Still yes.', 'On medication or have a condition? Still yes.', 'Doctors check what can be donated, at the time.'].map((t) => (
+      <li class="flex gap-3 font-medium"><Icon name="CircleCheck" size={22} class="mt-0.5 shrink-0 text-red-600" />{t}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .gol-range { -webkit-appearance: none; appearance: none; height: 14px; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(90deg, var(--color-red-600), var(--color-amber-brand) var(--p, 42%), var(--color-sand) var(--p, 42%)); }
+  .gol-range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 999px; background: #fff; border: 5px solid var(--color-charcoal); box-shadow: 0 4px 14px rgb(37 31 33 / 0.25); transition: transform .15s; }
+  .gol-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 999px; background: #fff; border: 5px solid var(--color-charcoal); }
+  .gol-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+  .gol-range:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .gol-yes.pop { animation: gol-yes .45s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes gol-yes { 0% { transform: scale(.7); opacity: .4; } 100% { transform: none; opacity: 1; } }
+</style>
+<script is:inline>
+{
+  document.querySelectorAll('[data-agecheck]').forEach((el) => {
+    const input = el.querySelector('[data-age-input]'), range = el.querySelector('[data-age-range]');
+    const yes = el.querySelector('[data-age-yes]'), line = el.querySelector('[data-age-line]');
+    const maxL = el.querySelector('[data-age-max]'), midL = el.querySelector('[data-age-mid]'), stretch = el.querySelector('[data-age-stretch]');
+    let last = '';
+    const answer = (a) => {
+      if (isNaN(a)) return ['Yes.', 'Pop in any age. The answer is still yes.'];
+      if (a < 16) return ['Yes.', 'Under 16s can be donors too, with their family’s consent. You can register online from 16.'];
+      if (a < 70) return ['Yes.', 'You can register right now. It takes about a minute.'];
+      if (a < 80) return ['Yes.', 'Absolutely. Age isn’t what decides it.'];
+      if (a < 100) return ['Yes.', 'People over 80 have become donors. Register today.'];
+      if (a < 130) return ['Yes.', 'Really. There’s no upper age limit.'];
+      return ['Still yes.', 'Impressive. And there’s still no upper age limit.'];
+    };
+    const paint = () => { range.style.setProperty('--p', (range.value / range.max * 100) + '%'); maxL.textContent = range.max; midL.textContent = Math.round(range.max / 2); };
+    const show = (a) => {
+      const [y, l] = answer(a);
+      line.textContent = l;
+      if (y + l !== last) { yes.textContent = y; yes.classList.remove('pop'); void yes.offsetWidth; yes.classList.add('pop'); last = y + l; }
+      input.style.width = Math.max(2, String(isNaN(a) ? '' : a).length + 0.4) + 'ch';
+    };
+    range.addEventListener('input', () => {
+      let v = +range.value;
+      if (v >= +range.max) { range.max = Math.round(+range.max * 1.5); range.value = v; stretch.style.opacity = 1; setTimeout(() => (stretch.style.opacity = 0), 1800); }
+      input.value = v; paint(); show(v);
+    });
+    input.addEventListener('input', () => {
+      const v = parseInt(input.value, 10);
+      if (!isNaN(v)) { if (v > +range.max) range.max = Math.ceil(v * 1.2 / 10) * 10; range.value = Math.max(0, v); }
+      paint(); show(v);
+    });
+    paint(); show(+input.value);
+  });
+}
+</script>

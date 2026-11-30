@@ -1,0 +1,22 @@
+---
+/** Review-page wrapper: names a component, its file, and notes. Not used on the real site. */
+interface Props { id: string; name: string; file?: string; notes?: string[]; guesses?: string[]; bleed?: boolean; ground?: string }
+const { id, name, file, notes = [], guesses = [], bleed = false, ground = '' } = Astro.props;
+---
+<section id={id} class="scroll-mt-24 border-t border-sand">
+  <div class="band pt-14">
+    <div class="wrap grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-end">
+      <div>
+        <h2 class="text-h2">{name}</h2>
+        {file && <p class="mt-2 font-mono text-small text-stone">{file}</p>}
+      </div>
+      <div class="space-y-2 text-[0.9375rem] text-stone">
+        {notes.map((n) => <p>{n}</p>)}
+        {guesses.map((g) => <p class="flex gap-2 text-charcoal"><span class="h-fit shrink-0 rounded-sm bg-amber-100 px-2 py-0.5 text-small font-semibold text-amber-800">Guess</span><span>{g}</span></p>)}
+      </div>
+    </div>
+  </div>
+  <div class:list={['mt-10 pb-16', !bleed && 'band', ground]}>
+    {bleed ? <slot /> : <div class="wrap"><slot /></div>}
+  </div>
+</section>

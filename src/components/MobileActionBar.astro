@@ -1,0 +1,33 @@
+---
+/**
+ * Phone-only thumb bar: the two jobs that pay the bills, always one tap away.
+ * Slides in once the hero ([data-hero]) scrolls off screen, so it never doubles up with the hero buttons.
+ * Pair with <SiteHeader mobileBar />, which hides the header Donate button on phones.
+ */
+import Button from './Button.astro';
+import { donateHref } from '../data/site';
+/** single: one full-width action instead of the pair (e.g. Register with DonateLife on Organ Donation). */
+interface Props { ticketsHref?: string; ticketsLabel?: string; single?: { href: string; label: string; icon?: string; external?: boolean } }
+const { ticketsHref = '#event', ticketsLabel = 'Book tickets', single } = Astro.props;
+---
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-white/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(37_31_33/0.08)] backdrop-blur transition-transform duration-300 ease-out-soft lg:hidden" data-actionbar>
+  {single ? (
+    <div class="mx-auto max-w-md"><Button href={single.href} variant="amber" external={single.external} iconLeft={single.icon ?? 'UserPlus'} icon={single.external ? 'ArrowUpRight' : undefined} full>{single.label}</Button></div>
+  ) : (
+    <div class="mx-auto grid max-w-md grid-cols-2 gap-2">
+      <Button href={ticketsHref} variant="secondary" iconLeft="Ticket" full>{ticketsLabel}</Button>
+      <Button href={donateHref} iconLeft="Heart" full>Donate</Button>
+    </div>
+  )}
+</div>
+<div class="h-[84px] lg:hidden" aria-hidden="true"></div>
+<script is:inline>
+{
+  const bar = document.querySelector('[data-actionbar]');
+  const hero = document.querySelector('[data-hero]');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { const show = !e.isIntersecting; bar.style.transform = show ? '' : 'translateY(110%)'; bar.inert = !show; }, { threshold: 0.15 });
+    io.observe(hero);
+  }
+}
+</script>

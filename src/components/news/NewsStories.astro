@@ -1,0 +1,55 @@
+---
+/**
+ * Latest news: one lead story plus two smaller ones. Stories come from the live WordPress site
+ * (giftoflife.com.au/wp-json/wp/v2/posts) and link back to the full post.
+ * imageTbc: the photo is a stand-in until the post's own featured image is supplied.
+ */
+import { asset } from '../../lib/asset';
+import Icon from '../Icon.astro';
+import Tbc from '../events/Tbc.astro';
+interface Story { title: string; date: string; dateIso: string; summary: string; href: string; image: string; imageAlt: string; focus?: string; imageTbc?: boolean; tag?: string }
+interface Props { stories: Story[] }
+const [lead, ...rest] = Astro.props.stories;
+---
+<div class="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-6">
+  {/* Lead story: photo-led card, words over a dark fade */}
+  <a href={lead.href} target="_blank" rel="noopener" class="group relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden rounded-card bg-charcoal text-white shadow-lift md:min-h-[560px]">
+    <img src={asset(lead.image)} alt={lead.imageAlt} loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={`object-position:${lead.focus ?? 'center'}`} />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/55 to-transparent"></div>
+    {lead.imageTbc && <span class="absolute right-5 top-5"><Tbc note="Stand-in photo: swap for the post's featured image">
+      <span class="inline-flex rounded-pill bg-charcoal/60 px-3 py-1 text-small font-semibold backdrop-blur-md">Photo to come</span></Tbc></span>}
+    <div class="p-6 md:p-10">
+      <div class="flex flex-wrap items-center gap-3 text-small font-semibold">
+        {lead.tag && <span class="rounded-pill bg-amber-brand px-3 py-1 text-charcoal">{lead.tag}</span>}
+        <time datetime={lead.dateIso} class="text-white/85">{lead.date}</time>
+      </div>
+      <h3 class="mt-4 max-w-[18ch] text-display text-balance">{lead.title}</h3>
+      <p class="mt-4 max-w-[46ch] text-lead text-white/90">{lead.summary}</p>
+      <span class="mt-6 inline-flex h-12 items-center gap-2 rounded-pill bg-white px-6 font-semibold text-charcoal transition-colors group-hover:bg-amber-brand">
+        Read the full story <Icon name="ArrowUpRight" size={18} />
+      </span>
+    </div>
+  </a>
+
+  {/* Two smaller stories: image left, words right on every size */}
+  <div class="grid gap-5 lg:gap-6">
+    {rest.map((s) => (
+      <a href={s.href} target="_blank" rel="noopener" class="group flex flex-row overflow-hidden rounded-card bg-white shadow-lift ring-1 ring-sand lg:flex-col xl:flex-row">
+        <div class="relative w-[36%] shrink-0 overflow-hidden bg-sand sm:w-[40%] lg:aspect-[16/9] lg:w-full xl:aspect-auto xl:w-[42%]">
+          <img src={asset(s.image)} alt={s.imageAlt} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={`object-position:${s.focus ?? 'center'}`} />
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
+          <div class="flex flex-wrap items-center gap-3 text-small font-semibold">
+            {s.tag && <span class="rounded-pill bg-red-50 px-3 py-1 text-red-800">{s.tag}</span>}
+            <time datetime={s.dateIso} class="text-stone">{s.date}</time>
+          </div>
+          <h3 class="mt-3 text-h3 text-balance">{s.title}</h3>
+          <p class="mt-2 text-body text-stone">{s.summary}</p>
+          <span class="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-red-600 underline decoration-2 underline-offset-[6px] decoration-red-600/30 group-hover:decoration-red-600">
+            Read the full story <Icon name="ArrowUpRight" size={16} />
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,44 @@
+---
+/**
+ * Key facts strip for the foot of the Events hero: date, venue, format and a live countdown.
+ * Frosted glass over the photo. 2 x 2 on phones, one row from md.
+ */
+import Icon from '../Icon.astro';
+import Tbc from './Tbc.astro';
+interface Props { dateIso: string; dateShort: string; venue: string; format: string }
+const { dateIso, dateShort, venue, format } = Astro.props;
+---
+<div class="band">
+  <dl class="wrap grid grid-cols-2 overflow-hidden rounded-card bg-charcoal/35 ring-1 ring-white/25 backdrop-blur-xl backdrop-saturate-150 md:grid-cols-4">
+    <div class="flex items-start gap-3 border-b border-r border-white/15 p-3 sm:p-4 md:border-b-0 md:p-5">
+      <Icon size={20} name="CalendarDays" class="mt-0.5 hidden shrink-0 text-amber-brand sm:block" />
+      <div><dt class="text-small text-white/70">When</dt><dd class="text-small font-semibold leading-snug sm:text-body"><Tbc>{dateShort}</Tbc></dd></div>
+    </div>
+    <div class="flex items-start gap-3 border-b border-white/15 p-3 sm:p-4 md:border-b-0 md:border-r md:p-5">
+      <Icon size={20} name="MapPin" class="mt-0.5 hidden shrink-0 text-amber-brand sm:block" />
+      <div><dt class="text-small text-white/70">Where</dt><dd class="text-small font-semibold leading-snug sm:text-body">{venue}</dd></div>
+    </div>
+    <div class="flex items-start gap-3 border-r border-white/15 p-3 sm:p-4 md:p-5">
+      <Icon size={20} name="Flag" class="mt-0.5 hidden shrink-0 text-amber-brand sm:block" />
+      <div><dt class="text-small text-white/70">Format</dt><dd class="text-small font-semibold leading-snug sm:text-body">{format}</dd></div>
+    </div>
+    <div class="flex items-start gap-3 p-3 sm:p-4 md:p-5">
+      <Icon size={20} name="Timer" class="mt-0.5 hidden shrink-0 text-amber-brand sm:block" />
+      <div><dt class="text-small text-white/70">Tee off in</dt><dd class="text-small font-semibold leading-snug tabular-nums sm:text-body" data-countdown={dateIso}>Soon</dd></div>
+    </div>
+  </dl>
+</div>
+<script is:inline>
+{
+  document.querySelectorAll('[data-countdown]').forEach((el) => {
+    const target = new Date(el.dataset.countdown).getTime();
+    const tick = () => {
+      const ms = target - Date.now();
+      if (ms <= 0) { el.textContent = 'Today!'; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5);
+      el.textContent = window.innerWidth < 640 ? `${d} days` : `${d} days, ${h} hrs`;
+    };
+    tick(); setInterval(tick, 60000);
+  });
+}
+</script>

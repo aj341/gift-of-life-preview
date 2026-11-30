@@ -1,0 +1,96 @@
+---
+/**
+ * News page (board review mockup, 30 Nov 2026). Latest three stories from the live site, then the social feeds.
+ * Stories: giftoflife.com.au WordPress posts, each linking back to the full post.
+ * New page-specific components live in components/news/.
+ */
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import SiteHeaderOverlay from '../components/SiteHeaderOverlay.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import HeroCinematic from '../components/HeroCinematic.astro';
+import Button from '../components/Button.astro';
+import DonateBand from '../components/DonateBand.astro';
+import NewsStories from '../components/news/NewsStories.astro';
+import SocialWall from '../components/news/SocialWall.astro';
+import { ticketsPage, donateHref } from '../data/site';
+
+const stories = [
+  { title: "Pikey's Story", date: '20 September 2024', dateIso: '2024-09-20', tag: 'Our founder',
+    summary: 'Our founder Phil "Pikey" Pike looks back on his 2004 kidney transplant, and asks every Australian to register and tell their family.',
+    href: 'https://giftoflife.com.au/pikeys-story/', image: 'img/news/pikeys-story.jpg',
+    imageAlt: 'Gift of Life founders at the Charity Golf Challenge', focus: '50% 30%', imageTbc: true },
+  { title: 'Lachlan Keller with Aunty Amanda', date: '28 October 2019', dateIso: '2019-10-28', tag: 'Living proof',
+    summary: "Lachlan's family share his journey to a liver transplant at 18 months old.",
+    href: 'https://giftoflife.com.au/lachlan-keller-with-aunty-amanda/', image: 'img/news/lachlan-keller.jpg',
+    imageAlt: 'Lachlan Keller playing guitar with his Aunty Amanda', focus: '50% 35%' },
+  { title: 'Meet A Future Olympian', date: '28 October 2019', dateIso: '2019-10-28', tag: 'Living proof',
+    summary: "Liam King's liver transplant as a baby, told by his dad. Liam is now a champion swimmer.",
+    href: 'https://giftoflife.com.au/meet-a-future-olympian/', image: 'img/news/future-olympian.jpg',
+    imageAlt: 'Liam King flexing, wearing his swimming medals', focus: '50% 25%' },
+];
+
+const instagram = [
+  { image: 'img/golf-2021-selfie.jpg', alt: 'Golfers taking a selfie on the course', caption: 'What a day on the green. Thank you to every team who came out.' },
+  { image: 'img/gloves-heart.jpg', alt: 'Gloved hands making a heart shape', caption: 'One minute to register. One conversation to make it count.' },
+  { image: 'img/golf-putt.jpg', alt: 'A golfer lining up a putt', caption: 'Concentration face. Hole 7, St Michael’s.' },
+  { image: 'img/ambassadors.jpg', alt: 'Two rugby league players in Gift of Life jerseys', caption: 'Our ambassadors wearing the heart with pride.' },
+  { image: 'img/golf-2021-polos.jpg', alt: 'Four supporters in polo shirts', caption: 'Team photo before the shotgun start.' },
+  { image: 'img/golf-2024-cart.jpg', alt: 'Golfers smiling from their golf carts', caption: 'Carts loaded, sun out, let’s go.' },
+  { image: 'img/golf-coast-sunny.jpg', alt: 'A sunny golf course by the ocean', caption: 'Not a bad office for the day.' },
+  { image: 'img/golf-2021-lunch.jpg', alt: 'Guests at the golf day lunch', caption: 'Long lunch, good company.' },
+  { image: 'img/golf-wedge.jpg', alt: 'A golfer chipping onto the green', caption: 'Nearest the pin, anyone?' },
+];
+const facebook = [
+  { image: 'img/golf-2024-banner.jpg', alt: 'The Gift of Life Charity Golf Challenge banner', text: 'Save the date: the 2027 Charity Golf Challenge is coming. Teams are already booking.', when: 'Golf day' },
+  { image: 'img/golf-2024-founders.jpg', alt: 'Gift of Life founders at the golf day', text: 'Where it all started. Thank you for 15 years of saying yes.', when: 'Our story' },
+  { image: 'img/golf-group-flags.jpg', alt: 'The golf day field gathered on the green', text: 'Have the chat with your family tonight. It makes all the difference.', when: 'DonateLife' },
+];
+---
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>News | Gift of Life Foundation</title>
+  <meta name="description" content="Stories, news and photos from the Gift of Life Foundation." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#251F21" />
+  <Fonts />
+</head>
+<body id="top">
+  <SiteHeaderOverlay current="News" />
+  <main>
+    <HeroCinematic eyebrow="News and stories" title="Every yes has a story."
+      lead="Real people, real second chances, and the latest from our community."
+      image="img/golf-group-flags.jpg" imageAlt="The Charity Golf Challenge field gathered together on the green" focus="50% 55%">
+      <Button href="#latest" size="lg" variant="amber" icon="ArrowDown">Read the latest</Button>
+    </HeroCinematic>
+
+    <section id="latest" class="band scroll-mt-24 bg-cream py-section">
+      <div class="wrap">
+        <div class="mb-8 max-w-[40rem] md:mb-10">
+          <p class="text-small font-semibold text-red-600">Latest news</p>
+          <h2 class="mt-2 text-h2">Stories that matter.</h2>
+        </div>
+        <NewsStories stories={stories} />
+      </div>
+    </section>
+
+    <section id="socials" class="band scroll-mt-24 bg-white py-section">
+      <div class="wrap">
+        <div class="mb-8 max-w-[40rem] md:mb-10">
+          <p class="text-small font-semibold text-red-600">From our socials</p>
+          <h2 class="mt-2 text-h2">Follow along.</h2>
+          <p class="mt-3 text-lead text-stone">Golf day photos, stories and DonateLife updates, as they happen.</p>
+        </div>
+        <SocialWall instagram={instagram} facebook={facebook} />
+      </div>
+    </section>
+
+    <DonateBand title="Help more Australians say yes." lead="Your gift keeps organ donation in the conversation, so more families know what their loved ones wanted." href={donateHref} cta="Donate now" />
+  </main>
+  <SiteFooter />
+  <MobileActionBar ticketsHref={ticketsPage} />
+</body>
+</html>

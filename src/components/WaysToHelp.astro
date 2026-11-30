@@ -1,0 +1,39 @@
+---
+/**
+ * Three ways to help. Photo cards: a real photo on top, the brand colour panel underneath, one action each.
+ * The whole card is the link. Stacks on phones.
+ */
+import { asset } from '../lib/asset';
+import Icon from './Icon.astro';
+interface Way { kicker: string; title: string; line: string; cta: string; href: string; icon: string; tone: 'red' | 'amber' | 'charcoal'; external?: boolean; image: string; imageAlt: string; focus?: string }
+interface Props { ways: Way[]; title?: string; lead?: string }
+const { ways, title, lead } = Astro.props;
+const tones = {
+  red: { card: 'bg-red-700 text-white', chip: 'bg-white text-red-700' },
+  amber: { card: 'bg-amber-brand text-charcoal', chip: 'bg-charcoal text-amber-brand' },
+  charcoal: { card: 'bg-charcoal text-white', chip: 'bg-amber-brand text-charcoal' },
+};
+---
+<div>
+  {title && <h2 class="text-h2">{title}</h2>}
+  {lead && <p class="mt-3 max-w-[52ch] text-lead text-stone">{lead}</p>}
+  <ul class="mt-8 grid gap-5 md:mt-10 md:grid-cols-3">
+    {ways.map((w) => (
+      <li class:list={['group relative flex flex-col overflow-hidden rounded-card shadow-card transition duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-lift', tones[w.tone].card]}>
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src={asset(w.image)} alt={w.imageAlt} loading="lazy" class="h-full w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105" style={w.focus ? `object-position:${w.focus}` : undefined} />
+          <span class="absolute left-4 top-4 rounded-pill bg-white/90 px-3 py-1 text-small font-semibold text-charcoal backdrop-blur">{w.kicker}</span>
+        </div>
+        <div class="relative flex flex-1 flex-col p-6 pt-9 md:p-7 md:pt-10">
+          <span class:list={['absolute -top-7 left-6 inline-flex h-14 w-14 items-center justify-center rounded-pill shadow-card md:left-7', tones[w.tone].chip]}><Icon name={w.icon} size={26} /></span>
+          <h3 class="text-h3">{w.title}</h3>
+          <p class="mt-2 opacity-90">{w.line}</p>
+          <a href={w.href} target={w.external ? '_blank' : undefined} rel={w.external ? 'noopener' : undefined}
+            class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold underline decoration-2 underline-offset-[6px] after:absolute after:inset-0">
+            {w.cta}<Icon name={w.external ? 'ArrowUpRight' : 'ArrowRight'} size={20} class="transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

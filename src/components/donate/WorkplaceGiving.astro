@@ -1,0 +1,123 @@
+---
+/**
+ * Workplace giving: pre-tax payroll giving. Interactive "what it really costs you" calculator,
+ * three steps for employees, and an employer panel with a real photo.
+ * Tax maths: 2026-27 resident rates (15% from 1 July 2026, ATO) plus the 2% Medicare levy.
+ * Ignores the tax-free threshold edge, Medicare levy low-income reductions and offsets: shown as an estimate.
+ */
+import { asset } from '../../lib/asset';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import Tbc from '../events/Tbc.astro';
+interface Props { employerHref: string; image: string; imageAlt: string }
+const { employerHref, image, imageAlt } = Astro.props;
+const amounts = [5, 10, 20, 50];
+const pays = [{ v: 52, l: 'Weekly' }, { v: 26, l: 'Fortnightly' }, { v: 12, l: 'Monthly' }];
+// Marginal rate incl. 2% Medicare levy, 2026-27.
+const bands = [{ r: 0.17, l: '$18k to $45k' }, { r: 0.32, l: '$45k to $135k' }, { r: 0.39, l: '$135k to $190k' }, { r: 0.47, l: 'Over $190k' }];
+const chip = 'flex h-11 cursor-pointer items-center justify-center rounded-pill px-3 text-small font-semibold ring-2 ring-sand transition peer-checked:bg-charcoal peer-checked:text-white peer-checked:ring-charcoal peer-focus-visible:shadow-[var(--shadow-focus)] hover:ring-charcoal sm:text-body';
+---
+<section id="workplace-giving" class="band scroll-mt-24 bg-cream py-section">
+  <div class="wrap">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16 lg:gap-y-8">
+      <div class="lg:col-start-1">
+        <p class="text-small font-semibold text-red-600">Workplace giving</p>
+        <h2 class="mt-2 text-h2">Give a little every payday.</h2>
+        <p class="mt-4 max-w-[42ch] text-lead text-stone">Your gift comes out of your pay before tax, so it costs you less than you give. Set it once and you're done.</p>
+      </div>
+
+      <form class="lg:col-start-2 lg:row-span-2 lg:row-start-1 rounded-card bg-white p-5 shadow-card sm:p-8" data-wpg onsubmit="return false">
+        <p class="text-h3">What it really costs you</p>
+        <fieldset class="mt-5">
+          <legend class="text-small font-semibold text-stone">I'd give, each pay</legend>
+          <div class="mt-2 grid grid-cols-4 gap-2">
+            {amounts.map((a, i) => <label class="relative"><input type="radio" name="wpg-amt" value={a} checked={i === 1} class="peer sr-only" /><span class={chip}>${a}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="mt-4">
+          <legend class="text-small font-semibold text-stone">I'm paid</legend>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            {pays.map((p, i) => <label class="relative"><input type="radio" name="wpg-pay" value={p.v} checked={i === 0} class="peer sr-only" /><span class={chip}>{p.l}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="mt-4">
+          <legend class="text-small font-semibold text-stone">I earn (a year, before tax)</legend>
+          <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {bands.map((b, i) => <label class="relative"><input type="radio" name="wpg-band" value={b.r} checked={i === 1} class="peer sr-only" /><span class={`${chip} !text-small`}>{b.l}</span></label>)}
+          </div>
+        </fieldset>
+
+        <div class="mt-6 rounded-card bg-charcoal p-5 text-white sm:p-6" aria-live="polite">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-small text-white/70">Each <span data-wpg-word>$10</span> you give costs you</p>
+              <p class="mt-1 text-[clamp(3rem,8vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums text-amber-brand" data-wpg-cost>$6.80</p>
+            </div>
+            <div class="text-right">
+              <p class="text-small text-white/70">Tax saving</p>
+              <p class="text-h3 tabular-nums" data-wpg-save>$3.20</p>
+            </div>
+          </div>
+          <div class="mt-5 h-3 overflow-hidden rounded-pill bg-white/15" aria-hidden="true">
+            <div class="h-full rounded-pill bg-amber-brand transition-[width] duration-500 ease-out-soft" style="width:68%" data-wpg-bar></div>
+          </div>
+          <p class="mt-5 border-t border-white/15 pt-4 text-white/85">Over a year Gift of Life gets <strong class="text-white" data-wpg-year>$520</strong>. It costs you <strong class="text-white" data-wpg-yearcost>$353.60</strong>.</p>
+          <label class="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-md bg-white/10 px-4 py-3">
+            <span class="text-small font-semibold">My employer matches it</span>
+            <input type="checkbox" name="wpg-match" class="peer sr-only" />
+            <span class="relative h-7 w-12 shrink-0 rounded-pill bg-white/25 transition peer-checked:bg-amber-brand peer-focus-visible:shadow-[var(--shadow-focus)] after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-pill after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
+          </label>
+          <p class="mt-3 hidden text-small font-semibold text-amber-brand" data-wpg-matchline>With the match, Gift of Life gets <span data-wpg-matched>$1,040</span> a year.</p>
+        </div>
+        <p class="mt-3 text-small text-stone">An estimate using 2026-27 resident tax rates plus the 2% Medicare levy. Your saving depends on your own tax situation.</p>
+      </form>
+        <ol class="grid gap-3 lg:col-start-1">
+          {[
+            { t: 'Ask payroll or HR', l: 'Most big employers already run workplace giving.' },
+            { t: 'Pick Gift of Life', l: 'Nominate the Gift of Life Foundation as your charity.' },
+            { t: 'Choose your amount', l: 'Ask if they match it. Many do, and your gift doubles.' },
+          ].map((s, i) => (
+            <li class="flex gap-4 rounded-card bg-white p-4 shadow-xs">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-red-600 font-bold text-white">{i + 1}</span>
+              <span><strong class="block">{s.t}</strong><span class="text-small text-stone">{s.l}</span></span>
+            </li>
+          ))}
+        </ol>
+    </div>
+
+    <!-- Employers -->
+    <div class="mt-12 grid overflow-hidden rounded-feature bg-charcoal text-white md:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <img src={asset(image)} alt={imageAlt} loading="lazy" class="h-64 w-full object-cover object-[50%_30%] md:h-full" />
+      <div class="p-7 md:p-10 lg:p-14">
+        <p class="text-small font-semibold text-amber-brand">For employers</p>
+        <h3 class="mt-2 text-h2">Give your people a cause to get behind.</h3>
+        <p class="mt-4 max-w-[44ch] text-white/80">Workplace giving is free to set up and your team will feel it. Run it in house or through a payroll giving partner, and we'll send regular updates on the difference your people make.</p>
+        <p class="mt-4 text-small text-white/70">Partners include <Tbc note="Confirm these agencies still list Gift of Life">Good2Give, Good Company and Workplace Giving Australia</Tbc></p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href={employerHref} variant="amber" icon="ArrowRight">Set up workplace giving</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script is:inline>
+{
+  const f = document.querySelector('[data-wpg]');
+  if (f) {
+    const $ = (s) => f.querySelector(s), money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const calc = () => {
+      const a = +$('[name=wpg-amt]:checked').value, pays = +$('[name=wpg-pay]:checked').value, r = +$('[name=wpg-band]:checked').value, match = $('[name=wpg-match]').checked;
+      const cost = Math.round(a * (1 - r) * 100) / 100, year = a * pays;
+      $('[data-wpg-word]').textContent = money(a);
+      $('[data-wpg-cost]').textContent = money(cost);
+      $('[data-wpg-save]').textContent = money(Math.round(a * r * 100) / 100);
+      $('[data-wpg-bar]').style.width = (1 - r) * 100 + '%';
+      $('[data-wpg-year]').textContent = money(year);
+      $('[data-wpg-yearcost]').textContent = money(Math.round(year * (1 - r) * 100) / 100);
+      $('[data-wpg-matched]').textContent = money(year * 2);
+      $('[data-wpg-matchline]').classList.toggle('hidden', !match);
+    };
+    f.addEventListener('change', calc); calc();
+  }
+}
+</script>

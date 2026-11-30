@@ -1,0 +1,104 @@
+---
+/**
+ * Donate page hero: the give form is the hero. Real photo behind, headline on the left, quick-give card on the right.
+ * Phones: photo and headline up top, the card straight underneath (no scrolling past copy to reach it).
+ * The form is the Home DonateBand quick-give, extended: live button label, in-memory field and a per-amount impact line.
+ * It hands off to the hosted donation form with ?frequency=&amount= (platform TBC).
+ */
+import { asset } from '../../lib/asset';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import Tbc from '../events/Tbc.astro';
+interface Props { title: string; lead: string; image: string; imageMobile?: string; imageAlt: string; focus?: string; focusMobile?: string; amounts: number[]; href: string; contactHref: string }
+const { title, lead, image, imageMobile, imageAlt, focus = 'center', focusMobile, amounts, href, contactHref } = Astro.props;
+---
+<section id="give" class="relative isolate overflow-hidden bg-charcoal text-white" data-hero>
+  <picture>
+    {imageMobile && <source media="(max-width: 767px)" srcset={asset(imageMobile)} />}
+    <img src={asset(image)} alt={imageAlt} fetchpriority="high"
+      class="gol-kb absolute inset-x-0 top-0 -z-20 h-[54svh] w-full object-cover [object-position:var(--fpm)] md:h-full md:[object-position:var(--fp)]"
+      style={`--fp:${focus};--fpm:${focusMobile ?? focus}`} />
+  </picture>
+  <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-charcoal/55 to-transparent"></div>
+  <div class="absolute inset-x-0 top-[16svh] -z-10 h-[42svh] bg-gradient-to-b from-transparent via-charcoal/80 via-60% to-charcoal to-90% md:hidden"></div>
+  <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/10 md:block"></div>
+
+  <div class="band">
+    <div class="wrap grid gap-8 pb-12 pt-[24svh] md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] md:items-center md:gap-12 md:pb-16 md:pt-32 lg:gap-20">
+      <div>
+        <p class="hidden md:inline-flex items-center gap-2 rounded-pill bg-red-600 px-4 py-1.5 text-small font-semibold"><Icon name="Heart" size={16} />Donate</p>
+        <h1 class="md:mt-5 max-w-[13ch] text-balance text-[clamp(2.6rem,5.6vw,5rem)] font-extrabold leading-[1.0] tracking-[-0.03em] [text-shadow:0_2px_18px_rgb(37_31_33/0.3)]">{title}</h1>
+        <p class="mt-3 max-w-[38ch] text-body text-white/90 md:mt-5 md:text-lead">{lead}</p>
+        <ul class="mt-7 hidden flex-wrap gap-2 text-small font-medium md:flex">
+          <li class="inline-flex items-center gap-1.5 rounded-pill bg-white/12 px-3.5 py-2 ring-1 ring-white/25 backdrop-blur"><Icon name="ReceiptText" size={16} />Tax deductible from $2</li>
+          <li class="inline-flex items-center gap-1.5 rounded-pill bg-white/12 px-3.5 py-2 ring-1 ring-white/25 backdrop-blur"><Icon name="Lock" size={16} />Secure payment</li>
+          <li class="inline-flex items-center gap-1.5 rounded-pill bg-white/12 px-3.5 py-2 ring-1 ring-white/25 backdrop-blur"><Icon name="CalendarHeart" size={16} />Cancel monthly gifts any time</li>
+        </ul>
+      </div>
+
+      <form class="rounded-card bg-white p-5 text-charcoal shadow-lift sm:p-7" action={href} method="get" data-give>
+        <fieldset>
+          <legend class="text-h3">Give once, or every month</legend>
+          <div class="mt-4 grid grid-cols-2 gap-1 rounded-pill bg-cream p-1" role="radiogroup" aria-label="Frequency">
+            {['Once', 'Monthly'].map((f, i) => (
+              <label class="relative">
+                <input type="radio" name="frequency" value={f.toLowerCase()} checked={i === 0} class="peer sr-only" />
+                <span class="flex h-11 cursor-pointer items-center justify-center rounded-pill font-semibold text-stone transition peer-checked:bg-charcoal peer-checked:text-white peer-focus-visible:shadow-[var(--shadow-focus)]">{f}</span>
+              </label>
+            ))}
+          </div>
+          <div class="mt-4 grid grid-cols-4 gap-2">
+            {amounts.map((a, i) => (
+              <label class="relative">
+                <input type="radio" name="amount" value={a} checked={i === 1} class="peer sr-only" />
+                <span class="flex h-14 cursor-pointer items-center justify-center rounded-md text-[1.2rem] font-bold ring-2 ring-sand transition peer-checked:bg-red-50 peer-checked:text-red-700 peer-checked:ring-red-600 peer-focus-visible:shadow-[var(--shadow-focus)] hover:ring-charcoal">${a}</span>
+              </label>
+            ))}
+          </div>
+          <label class="mt-2 flex items-center gap-2 rounded-md ring-2 ring-sand focus-within:ring-charcoal">
+            <span class="pl-4 text-[1.2rem] font-bold text-stone">$</span>
+            <input type="number" name="other" min="2" inputmode="numeric" placeholder="Other amount" aria-label="Other amount in dollars" class="h-12 w-full bg-transparent pr-4 text-body outline-none" />
+          </label>
+          <p class="mt-4 flex min-h-[3rem] items-start gap-2.5 rounded-md bg-amber-100 px-3.5 py-3 text-small text-charcoal" aria-live="polite">
+            <Icon name="Sparkles" size={18} class="mt-0.5 shrink-0 text-amber-800" />
+            <span><Tbc note="Need one real line per amount from the Foundation: what each gift pays for"><span data-impact>$50 could pay for [one real example from the Foundation].</span></Tbc></span>
+          </p>
+          <details class="group mt-3">
+            <summary class="flex cursor-pointer list-none items-center gap-2 text-small font-semibold text-stone hover:text-charcoal [&::-webkit-details-marker]:hidden">
+              <Icon name="Flower2" size={18} />Giving in memory of someone?<Icon name="ChevronDown" size={16} class="transition-transform group-open:rotate-180" />
+            </summary>
+            <input type="text" name="in_memory" placeholder="Their name" aria-label="In memory of" class="mt-2 h-12 w-full rounded-md px-4 ring-2 ring-sand outline-none focus:ring-charcoal" />
+          </details>
+        </fieldset>
+        <Button type="submit" variant="primary" size="lg" iconLeft="Heart" full class="mt-4"><span data-give-label>Donate $50</span></Button>
+        <p class="mt-3 text-center text-small text-stone">Secure payment. Gifts of $2 or more are <Tbc note="Confirm DGR status, ABN and payment provider">tax deductible</Tbc>.</p>
+        <p class="mt-1 text-center text-small text-stone">Bank transfer or cheque? <a href={contactHref} class="font-semibold text-red-600 underline underline-offset-4">Get in touch</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+  .gol-kb { animation: gol-kb2 24s ease-out both; transform-origin: 50% 40%; }
+  @keyframes gol-kb2 { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .gol-kb { animation: none; } }
+</style>
+<script is:inline>
+{
+  const f = document.querySelector('[data-give]');
+  if (f) {
+    // Placeholder impact lines. Replace with the Foundation's real figures (all marked TBC on the page).
+    const impact = (a) => `$${a.toLocaleString('en-AU')} could pay for [one real example from the Foundation].`;
+    const label = f.querySelector('[data-give-label]'), line = f.querySelector('[data-impact]'), other = f.querySelector('[name=other]');
+    const sync = () => {
+      const o = parseInt(other.value, 10);
+      const a = o >= 2 ? o : +(f.querySelector('[name=amount]:checked')?.value || 0);
+      const monthly = f.querySelector('[name=frequency]:checked')?.value === 'monthly';
+      label.textContent = a ? `Donate $${a.toLocaleString('en-AU')}${monthly ? ' a month' : ''}` : 'Donate now';
+      if (a) line.textContent = impact(a);
+    };
+    f.addEventListener('change', (e) => { if (e.target.name === 'amount') other.value = ''; sync(); });
+    other.addEventListener('input', () => { if (other.value) f.querySelectorAll('[name=amount]').forEach((r) => (r.checked = false)); sync(); });
+    sync();
+  }
+}
+</script>

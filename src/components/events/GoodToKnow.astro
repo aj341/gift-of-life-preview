@@ -1,0 +1,19 @@
+---
+/** Short FAQ accordion. Native details/summary, so it works without JS. One open at a time is not enforced. */
+import Icon from '../Icon.astro';
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<ul class="divide-y divide-sand border-y border-sand">
+  {items.map((it, i) => (
+    <li>
+      <details class="group" open={i === 0}>
+        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.125rem] font-semibold [&::-webkit-details-marker]:hidden">
+          {it.q}
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-cream transition-transform duration-200 group-open:rotate-45"><Icon name="Plus" size={20} /></span>
+        </summary>
+        <p class="max-w-[60ch] pb-5 text-stone" set:html={it.a}></p>
+      </details>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,31 @@
+---
+/**
+ * Sponsor marquee. White logos gliding along the foot of a photo hero, edges faded out.
+ * Pauses on hover. With reduced motion it sits still and wraps.
+ * Logos: white versions in public/sponsors/white (made from the colour files; supply SVGs for the real site).
+ */
+import { asset } from '../lib/asset';
+import { sponsors } from '../data/sponsors';
+interface Props { label?: string; seconds?: number }
+const { label = 'Proudly supported by', seconds = 32 } = Astro.props;
+const white = (p: string) => p.replace('sponsors/', 'sponsors/white/');
+const loop = [...sponsors, ...sponsors, ...sponsors];
+---
+<div class="gol-marquee relative" aria-label={label} role="region">
+  <p class="band mb-3 text-center text-small font-medium text-white/70"><span class="wrap block">{label}</span></p>
+  <div class="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+    <ul class="gol-track flex w-max items-center" style={`--dur:${seconds}s`}>
+      {[0, 1].map((copy) => loop.map((s) => (
+        <li class="flex h-14 w-36 shrink-0 items-center justify-center px-5 md:h-16 md:w-48 md:px-8" aria-hidden={copy === 1 ? 'true' : undefined}>
+          <img src={asset(white(s.logo))} alt={copy === 1 ? '' : s.name} loading="lazy" class="max-h-9 w-auto max-w-full object-contain opacity-80 transition-opacity hover:opacity-100 md:max-h-10" />
+        </li>
+      )))}
+    </ul>
+  </div>
+</div>
+<style>
+  .gol-track { animation: gol-marquee var(--dur) linear infinite; }
+  .gol-marquee:hover .gol-track { animation-play-state: paused; }
+  @keyframes gol-marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .gol-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } }
+</style>

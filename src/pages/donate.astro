@@ -1,0 +1,54 @@
+---
+/**
+ * Donate page (board review mockup, 30 Nov 2026). One job: get the gift.
+ * 1. The give form is the hero (quick amounts, once or monthly).
+ * 2. FamiliesAsked: the emphasis moment (1,500 families asked in 2025, 790 said yes; toggle "if every family knew").
+ * 3. Workplace giving: pre-tax cost calculator, three steps, employer panel.
+ * 4. Amber close: register with DonateLife too.
+ * Page components live in components/donate/. Placeholders use components/events/Tbc.astro.
+ */
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import SiteHeaderOverlay from '../components/SiteHeaderOverlay.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import DonateBand from '../components/DonateBand.astro';
+import DonateHero from '../components/donate/DonateHero.astro';
+import FamiliesAsked from '../components/donate/FamiliesAsked.astro';
+import WorkplaceGiving from '../components/donate/WorkplaceGiving.astro';
+import { donateLife, email } from '../data/site';
+
+// Hosted donation form: placeholder until the platform is chosen (Stripe today).
+const donationForm = '#give';
+const contact = `mailto:${email}?subject=Donation`;
+---
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gift of Life Donate</title>
+  <meta name="description" content="Donate page for the new Gift of Life Foundation website: quick give, the families-asked story and workplace giving." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#251F21" />
+  <Fonts />
+</head>
+<body id="top">
+  <SiteHeaderOverlay current="Donate" />
+  <main>
+    <DonateHero title="Help more Australians say yes."
+      lead="Your gift keeps organ donation in the conversation, so more people register and more families know what their loved ones wanted."
+      image="img/hero-tee-five.jpg" imageMobile="img/hero-tee-five-m.jpg" imageAlt="Five Gift of Life supporters smiling on the tee at the Charity Golf Challenge"
+      focus="62% 40%" focusMobile="55% 35%" amounts={[25, 50, 100, 250]} href={donationForm} contactHref={contact} />
+
+    <FamiliesAsked href="#give" />
+
+    <WorkplaceGiving employerHref={`mailto:${email}?subject=Workplace%20giving`} image="img/golf-2024-founders.jpg"
+      imageAlt="Two Gift of Life volunteers in Charity Golf Challenge polos, smiling in the clubhouse" />
+
+    <DonateBand tone="amber" title="One more minute?" lead="Register as an organ donor with DonateLife, then tell your family. It is the gift that costs nothing." href={donateLife} cta="Register with DonateLife" external />
+  </main>
+  <SiteFooter />
+  <MobileActionBar single={{ href: '#give', label: 'Donate', icon: 'Heart' }} />
+  <p class="band bg-charcoal pb-4 text-center text-small text-white/50 lg:pb-6">Mockup for board review. Items marked TBC are placeholders. Donate buttons will hand off to the hosted donation form.</p>
+</body>
+</html>

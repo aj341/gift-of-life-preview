@@ -1,0 +1,159 @@
+---
+/**
+ * Organ Donation page mockup. Built in the style of the Home "7" band: huge type, one takeaway per section,
+ * detail tucked behind "Tell me more". Figures: DonateLife 2026 facts and 2025 data summary.
+ */
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import { asset } from '../lib/asset';
+import SiteHeaderOverlay from '../components/SiteHeaderOverlay.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Takeaway from '../components/Takeaway.astro';
+import ConsentBars from '../components/ConsentBars.astro';
+import CountUp from '../components/CountUp.astro';
+import AgeCheck from '../components/AgeCheck.astro';
+import DonateBand from '../components/DonateBand.astro';
+import { donateLife } from '../data/site';
+
+const jump = [['#what', 'What is it?'], ['#who', 'Who can donate?'], ['#why', 'Why it matters'], ['#how', 'How to register'], ['#myths', 'Myths']];
+const myths = [
+  { q: 'Will doctors still try to save me?', a: 'Yes.', line: 'Saving your life always comes first. Donation is only considered at the end of life.' },
+  { q: 'Is it against my religion?', a: 'No.', line: 'All major religions support organ and tissue donation.' },
+  { q: 'Can we still have an open casket?', a: 'Yes.', line: 'Donation doesn’t change funeral plans.' },
+  { q: 'Will my organs be used for research?', a: 'No.', line: 'The register is for transplants only.' },
+];
+---
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gift of Life Organ Donation</title>
+  <meta name="description" content="Organ Donation page mockup for the new Gift of Life Foundation website." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#251F21" />
+  <Fonts />
+</head>
+<body id="top">
+  <SiteHeaderOverlay current="Organ Donation" ticketsHref={donateLife} />
+  <main>
+    <!-- Hero: pure type, no stock photo -->
+    <section class="band relative isolate flex min-h-[min(100svh,960px)] flex-col overflow-hidden bg-charcoal text-white" data-hero>
+      <div class="pointer-events-none absolute -left-[20%] top-[10%] -z-10 h-[90%] w-[80%] rounded-full bg-red-700/35 blur-[140px]" aria-hidden="true"></div>
+      <img src={asset('brand/mark-white.svg')} alt="" aria-hidden="true" class="pointer-events-none absolute -right-[30%] bottom-[-12%] -z-10 w-[120%] max-w-none opacity-[0.05] md:-right-[8%] md:w-[70%]" />
+      <div class="wrap flex flex-1 flex-col justify-center pb-10 pt-32 md:pt-36">
+        <p class="inline-flex w-fit rounded-pill bg-white/10 px-4 py-1.5 text-small font-semibold ring-1 ring-white/20">Organ Donation</p>
+        <h1 class="mt-6 text-[clamp(3.4rem,min(10.5vw,14svh),9.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+          <span class="block">One minute.</span>
+          <span class="block text-red-brand">Up to 7 lives.</span>
+        </h1>
+        <p class="mt-7 max-w-[40ch] text-lead text-white/85">Everything you need to know about organ and tissue donation, without the jargon. The short version is below. Tap any section for more.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <Button href={donateLife} variant="amber" size="lg" external icon="ArrowUpRight">Register with DonateLife</Button>
+          <Button href="#what" variant="outline" onDark size="lg" icon="ArrowDown">The short version</Button>
+        </div>
+      </div>
+      <nav aria-label="On this page" class="wrap pb-[max(1.5rem,env(safe-area-inset-bottom))] md:pb-10">
+        <ul class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          {jump.map(([h, l], i) => (
+            <li class="shrink-0"><a href={h} class="inline-flex h-11 items-center gap-2 rounded-pill bg-white/10 px-4 text-small font-semibold ring-1 ring-white/15 backdrop-blur hover:bg-white hover:text-charcoal"><span class="text-red-brand">0{i + 1}</span>{l}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+
+    <!-- 01 What -->
+    <Takeaway id="what" num="01" kicker="What is it?" title="Giving life, after life."
+      line="Organs and tissues, given after you die, so someone else can live, or live better.">
+      <p>It's when a person's organs or tissues are given, after they die, to help someone else live or live better.</p>
+      <p>Organs include the heart, lungs, liver, kidneys and pancreas. Tissues include eyes, skin, heart valves and bone.</p>
+      <p>Some people also donate a kidney or part of their liver while they're alive, usually to someone they know.</p>
+      <div slot="visual" class="relative sm:pb-10">
+        <img src={asset('img/gloves-heart.jpg')} alt="Gloved hands making a heart shape" loading="lazy" class="aspect-[4/3] w-full rounded-feature object-cover" />
+        <div class="relative mx-4 -mt-12 rounded-card bg-charcoal p-5 text-white shadow-lift sm:absolute sm:bottom-0 sm:right-6 sm:mx-0 sm:mt-0 sm:w-[min(400px,90%)]">
+          <p class="text-small font-semibold text-amber-brand">Organs</p>
+          <ul class="mt-2 flex flex-wrap gap-1.5">{['Heart', 'Lungs', 'Liver', 'Kidneys', 'Pancreas'].map((o) => <li class="rounded-pill bg-red-600 px-3 py-1 text-small font-semibold">{o}</li>)}</ul>
+          <p class="mt-4 text-small font-semibold text-amber-brand">Tissues</p>
+          <ul class="mt-2 flex flex-wrap gap-1.5">{['Eyes', 'Skin', 'Heart valves', 'Bone'].map((o) => <li class="rounded-pill bg-white/12 px-3 py-1 text-small font-semibold ring-1 ring-white/20">{o}</li>)}</ul>
+        </div>
+      </div>
+    </Takeaway>
+
+    <!-- 02 Who -->
+    <Takeaway id="who" num="02" kicker="Who can donate?" tone="cream" flip title="You're probably not too old, or too unwell."
+      line="There's no upper age limit and you don't need perfect health. Go on, try any age.">
+      <p>You don't need to be in perfect health, and there's no upper age limit. People over 80 have become donors.</p>
+      <p>Doctors decide what can be donated at the time, so don't rule yourself out. You can register online from age 16.</p>
+      <AgeCheck slot="visual" />
+    </Takeaway>
+
+    <!-- 03 Why -->
+    <Takeaway id="why" num="03" kicker="Why it matters" tone="dark" title="Your family will be asked. Make it easy for them."
+      line="When you're registered, 8 in 10 families say yes. When they don't know what you wanted, it drops to 4 in 10.">
+      <p>Families are always asked before donation goes ahead. Knowing what you wanted makes that moment so much easier for them.</p>
+      <p>Only about 2% of people who die in hospital can become organ donors, so every registration counts.</p>
+      <p>Around 2,000 Australians are waiting for a transplant right now, and another 14,000 are on dialysis.</p>
+      <ConsentBars slot="visual" />
+    </Takeaway>
+    <section class="band bg-charcoal pb-section text-white" aria-label="The numbers">
+      <dl class="wrap grid items-stretch gap-px overflow-hidden rounded-feature bg-white/10 sm:grid-cols-3">
+        <div class="flex flex-col-reverse justify-end gap-2 bg-charcoal p-7 md:p-9"><dt class="text-white/75">lives one donor can save, at most</dt><dd class="text-[clamp(3.5rem,8vw,6rem)] font-extrabold leading-none tracking-tight text-red-brand"><CountUp to={7} /></dd></div>
+        <div class="flex flex-col-reverse justify-end gap-2 bg-charcoal p-7 md:p-9"><dt class="text-white/75">Australians waiting for a transplant</dt><dd class="text-[clamp(3.5rem,8vw,6rem)] font-extrabold leading-none tracking-tight text-amber-brand"><CountUp to={2000} /></dd></div>
+        <div class="flex flex-col-reverse justify-end gap-2 bg-charcoal p-7 md:p-9"><dt class="text-white/75">more on dialysis, many of them waiting too</dt><dd class="text-[clamp(3.5rem,8vw,6rem)] font-extrabold leading-none tracking-tight"><CountUp to={14000} /></dd></div>
+      </dl>
+    </section>
+
+    <!-- 04 How -->
+    <Takeaway id="how" num="04" kicker="How to register" title="Two steps. Five minutes, tops."
+      line="Register online, then tell your family. The second step is the one that makes the difference." more="The fine print">
+      <p>A tick on your driver's licence doesn't count anywhere except South Australia.</p>
+      <p>You can update or remove your registration at any time.</p>
+      <p>Prefer Medicare? You can also register through your Medicare account in myGov.</p>
+      <ol slot="visual" class="grid gap-4">
+        <li class="relative overflow-hidden rounded-card bg-amber-brand p-6 md:p-8">
+          <span class="absolute -right-2 -top-6 text-[8rem] font-extrabold leading-none text-charcoal/10" aria-hidden="true">1</span>
+          <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-charcoal text-amber-brand"><Icon name="IdCard" size={24} /></span>
+          <h3 class="mt-5 text-h3">Register</h3>
+          <p class="mt-1 max-w-[38ch]">About a minute online with DonateLife. Have your Medicare card handy.</p>
+          <div class="mt-5"><Button href={donateLife} variant="secondary" external icon="ArrowUpRight">Register now</Button></div>
+        </li>
+        <li class="relative overflow-hidden rounded-card bg-charcoal p-6 text-white md:p-8">
+          <span class="absolute -right-2 -top-6 text-[8rem] font-extrabold leading-none text-white/[0.06]" aria-hidden="true">2</span>
+          <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-red-600"><Icon name="MessageCircle" size={24} /></span>
+          <h3 class="mt-5 text-h3">Tell your family</h3>
+          <p class="mt-1 max-w-[38ch] text-white/85">Let them know what you've decided, so they can say yes for you. Tonight at dinner is a good time.</p>
+        </li>
+      </ol>
+    </Takeaway>
+
+    <!-- Myths -->
+    <section id="myths" class="band scroll-mt-28 bg-cream py-section">
+      <div class="wrap">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-small font-semibold text-red-600">Heard otherwise?</p>
+            <h2 class="mt-2 text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.03em]">Myths, quickly.</h2>
+          </div>
+          <Button href="https://www.donatelife.gov.au/" variant="link" external icon="ArrowUpRight">More myths answered at DonateLife</Button>
+        </div>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {myths.map((m) => (
+            <li class="flex flex-col rounded-card bg-white p-5 shadow-card md:p-6">
+              <p class="font-semibold">{m.q}</p>
+              <p class:list={['mt-3 text-[clamp(2.5rem,6vw,3.5rem)] font-extrabold leading-none tracking-tight', m.a === 'Yes.' ? 'text-red-600' : 'text-charcoal']}>{m.a}</p>
+              <p class="mt-3 text-stone">{m.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <DonateBand title="Be the reason someone gets a second chance." lead="It takes one minute. Then tell your family." href={donateLife} cta="Register with DonateLife" external />
+  </main>
+  <SiteFooter />
+  <MobileActionBar single={{ href: donateLife, label: 'Register with DonateLife', external: true }} />
+  <p class="band bg-charcoal pb-4 text-center text-small text-white/50 lg:pb-6">Mockup for board review. Figures from DonateLife, 2026 facts and 2025 data summary.</p>
+</body>
+</html>

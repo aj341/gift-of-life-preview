@@ -1,0 +1,22 @@
+---
+/**
+ * Sponsor logo wall with one extra dashed "Your brand here" tile that jumps to the packages.
+ * Same tile look as SponsorStrip (white, greyscale until hover).
+ */
+import { asset } from '../../lib/asset';
+import Icon from '../Icon.astro';
+import { sponsors } from '../../data/sponsors';
+---
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+  {sponsors.map((s) => (
+    <li class="flex h-32 items-center justify-center rounded-md bg-white p-5 ring-1 ring-sand transition-shadow hover:shadow-card lg:h-36">
+      <img src={asset(s.logo)} alt={s.name} loading="lazy" class="max-h-full w-auto object-contain grayscale transition duration-300 hover:grayscale-0" />
+    </li>
+  ))}
+  <li class="col-span-2 sm:col-span-3 lg:col-span-1">
+    <a href="#packages" class="group flex h-32 flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-red-600/50 text-center font-semibold text-red-600 transition-colors hover:border-red-600 hover:bg-red-50 lg:h-36">
+      <Icon name="Plus" size={28} class="transition-transform group-hover:rotate-90" />
+      Your brand here
+    </a>
+  </li>
+</ul>

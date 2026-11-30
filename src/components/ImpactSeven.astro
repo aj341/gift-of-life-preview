@@ -1,0 +1,80 @@
+---
+/**
+ * "You can save 7 lives." The Home page's emphasis moment. Full-width charcoal band.
+ * On scroll into view: "You" lights up, then the counter runs 1 to 7 while seven lives light up one by one.
+ * No JS or reduced motion: shows the finished state straight away.
+ * Organ labels are one illustration of how 7 adds up (heart, two lungs, liver, two kidneys, pancreas).
+ */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+interface Props { href: string; source: string }
+const { href, source } = Astro.props;
+const lives = ['Heart', 'Lung', 'Lung', 'Liver', 'Kidney', 'Kidney', 'Pancreas'];
+---
+<section class="gol-seven band relative isolate overflow-hidden bg-charcoal py-section text-white" data-seven>
+  <div class="pointer-events-none absolute -left-[10%] top-1/2 -z-10 h-[140%] w-[70%] -translate-y-1/2 rounded-full bg-red-700/25 blur-[120px]" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div class="relative flex justify-center" aria-hidden="true">
+        <span class="gol-seven-num block text-[clamp(12rem,40vw,30rem)] font-extrabold leading-[0.8] tracking-[-0.07em] text-red-brand tabular-nums [text-shadow:0_20px_80px_rgb(253_7_12/0.35)]" data-count>7</span>
+      </div>
+      <div class="text-center lg:text-left">
+        <p class="inline-flex rounded-pill bg-amber-brand px-4 py-1.5 text-small font-semibold text-charcoal">Yes, you.</p>
+        <h2 class="mt-5 text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold leading-[1.05] tracking-tight text-balance">One person can save up to <span class="text-amber-brand">7 lives.</span></h2>
+        <p class="mx-auto mt-5 max-w-[46ch] text-lead text-white/85 lg:mx-0">Not a hospital. Not a government. You. One decision, made today, could give seven people a second chance at life.</p>
+        <p class="mx-auto mt-4 max-w-[46ch] text-white/70 lg:mx-0">Around 2,000 Australians are waiting for a transplant right now, yet only about a third of us are on the donor register. It takes one minute.</p>
+        <div class="mt-8 flex justify-center lg:justify-start"><Button href={href} variant="amber" size="lg" external icon="ArrowUpRight">Register with DonateLife</Button></div>
+      </div>
+    </div>
+
+    <ol class="mt-14 grid grid-cols-4 gap-x-3 gap-y-6 sm:grid-cols-8 md:mt-20" aria-label="One donor, seven lives">
+      <li class="gol-life gol-you flex flex-col items-center gap-3 text-center" style="--i:0">
+        <span class="relative flex aspect-square w-full max-w-[96px] items-center justify-center rounded-pill bg-amber-brand text-charcoal ring-4 ring-amber-brand/30">
+          <Icon name="UserRound" size={40} strokeWidth={2.5} />
+        </span>
+        <span class="text-small font-bold text-amber-brand">You</span>
+      </li>
+      {lives.map((organ, i) => (
+        <li class="gol-life flex flex-col items-center gap-3 text-center" style={`--i:${i + 1}`}>
+          <span class="relative flex aspect-square w-full max-w-[96px] items-center justify-center rounded-pill bg-red-600 text-white">
+            <Icon name="HeartPulse" size={36} />
+            <span class="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-pill bg-white text-small font-bold text-red-700">{i + 1}</span>
+          </span>
+          <span class="text-small text-white/75"><span class="sr-only">Life {i + 1}: </span>{organ}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10 text-center text-small text-white/55">One way it adds up: heart, two lungs, liver, two kidneys and pancreas. {source}</p>
+  </div>
+</section>
+
+<style>
+  /* Start state only once JS has armed it, so no-JS and reduced-motion users see the finished picture. */
+  .gol-seven.is-armed .gol-life > span:first-child { transform: scale(0.6); opacity: 0.18; filter: grayscale(1); }
+  .gol-seven.is-armed .gol-life > span:last-child { opacity: 0.3; }
+  .gol-seven.is-armed .gol-seven-num { opacity: 0.25; }
+  .gol-seven .gol-life > span { transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease, filter 0.4s ease; transition-delay: calc(var(--i) * 260ms + 200ms); }
+  .gol-seven .gol-seven-num { transition: opacity 0.4s ease; }
+  .gol-seven.is-on .gol-life > span:first-child { transform: scale(1); opacity: 1; filter: none; }
+  .gol-seven.is-on .gol-life > span:last-child { opacity: 1; }
+  .gol-seven.is-on .gol-seven-num { opacity: 1; }
+  .gol-seven.is-done .gol-seven-num { animation: gol-pulse 0.7s ease-out; }
+  @keyframes gol-pulse { 40% { transform: scale(1.06); } }
+</style>
+<script is:inline>
+{
+  const el = document.querySelector('[data-seven]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce && 'IntersectionObserver' in window) {
+    const num = el.querySelector('[data-count]');
+    el.classList.add('is-armed'); num.textContent = '0';
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      el.classList.add('is-on');
+      for (let n = 1; n <= 7; n++) setTimeout(() => { num.textContent = String(n); if (n === 7) el.classList.add('is-done'); }, n * 260 + 200);
+    }, { threshold: 0.35 });
+    io.observe(el);
+  }
+}
+</script>

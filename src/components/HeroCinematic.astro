@@ -1,0 +1,40 @@
+---
+/**
+ * Cinematic hero (Home option B). Full-screen photo, centred headline, one line, one pill button,
+ * and a slot at the foot for the sponsor marquee. Sits under SiteHeaderOverlay.
+ * Pick photos with open sky or sea in the top half: the words sit there, people stay below them.
+ */
+import { asset } from '../lib/asset';
+interface Props { eyebrow?: string; title: string; lead?: string; image: string; imageMobile?: string; imageAlt: string; focus?: string; focusMobile?: string }
+const { eyebrow, title, lead, image, imageMobile, imageAlt, focus = 'center', focusMobile } = Astro.props;
+---
+<section class="relative isolate flex min-h-[640px] flex-col overflow-hidden bg-charcoal text-white h-[100svh] md:min-h-[720px]" data-hero>
+  <picture>
+    {imageMobile && <source media="(max-width: 767px)" srcset={asset(imageMobile)} />}
+    <img src={asset(image)} alt={imageAlt} fetchpriority="high" class="gol-kenburns absolute inset-0 -z-20 h-full w-full object-cover [object-position:var(--fpm)] md:[object-position:var(--fp)]" style={`--fp:${focus};--fpm:${focusMobile ?? focus}`} />
+  </picture>
+  {/* Light touch only: a soft fade under the nav and the marquee, so the photo stays bright and sunny. */}
+  <div class="absolute inset-x-0 top-0 -z-10 h-56 bg-gradient-to-b from-charcoal/45 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-[48%] bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent"></div>
+
+  {/* Headline up top over the sky and sea; the line and button sit low, beneath the people, just above the sponsors. */}
+  <div class="band flex flex-1 flex-col items-center pt-[max(6.5rem,14svh)] text-center">
+    {eyebrow && <p class="mb-5 inline-flex rounded-pill bg-charcoal/25 px-4 py-1.5 text-small font-semibold ring-1 ring-white/40 backdrop-blur-md">{eyebrow}</p>}
+    <h1 class="gol-cine-title max-w-[14ch] text-balance md:max-w-[20ch] [text-shadow:0_2px_18px_rgb(37_31_33/0.25)]">{title}</h1>
+    <div class="gol-cine-copy relative mt-auto flex flex-col items-center pb-6 pt-10 md:pb-[max(2rem,calc(21svh-9.5rem))]">
+      {lead && <p class="max-w-[40ch] text-lead font-medium text-white [text-shadow:0_1px_10px_rgb(37_31_33/0.45)]">{lead}</p>}
+      <div class="mt-6 flex flex-wrap justify-center gap-3"><slot /></div>
+    </div>
+  </div>
+  <div class="pb-[max(1.5rem,env(safe-area-inset-bottom))] md:pb-8"><slot name="foot" /></div>
+</section>
+<style>
+  /* Headline scales with the shorter of width and height, so laptops (wide but short) get a calmer size. */
+  .gol-cine-title { font-size: clamp(2.6rem, min(6vw, 9.2svh), 5.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
+  /* A soft pool of shade behind the line and button only, so they read over bright grass without darkening the photo. */
+  .gol-cine-copy::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 58%; width: min(780px, 120%); height: 150%; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgb(37 31 33 / 0.42), rgb(37 31 33 / 0.18) 60%, transparent); pointer-events: none; }
+  .gol-kenburns { animation: gol-kb 24s ease-out both; transform-origin: 50% 60%; }
+  @keyframes gol-kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .gol-kenburns { animation: none; } }
+</style>

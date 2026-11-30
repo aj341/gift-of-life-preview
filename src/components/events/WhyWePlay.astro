@@ -1,0 +1,33 @@
+---
+/**
+ * "Why we play": ties the golf day back to organ donation. Charcoal band, photo collage left, the reason right.
+ * One number, one action (register), plus a light "since" credibility line.
+ */
+import { asset } from '../../lib/asset';
+import Button from '../Button.astro';
+import Tbc from './Tbc.astro';
+interface Props { href: string; since: string }
+const { href, since } = Astro.props;
+---
+<section class="band relative isolate overflow-hidden bg-charcoal py-section text-white">
+  <div class="pointer-events-none absolute -right-[15%] top-1/2 -z-10 h-[120%] w-[70%] -translate-y-1/2 rounded-full bg-red-700/30 blur-[120px]" aria-hidden="true"></div>
+  <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+    <div class="relative order-2 lg:order-1">
+      <div class="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-3 sm:gap-4">
+        <img src={asset('img/golf-group-flags.jpg')} alt="The whole Charity Golf Challenge field gathered on the green" loading="lazy" class="row-span-2 h-full w-full rounded-card object-cover" />
+        <img src={asset('img/golf-2024-founders.jpg')} alt="Two Gift of Life Foundation founders in event polos at the golf day" loading="lazy" class="aspect-square w-full rounded-card object-cover" />
+        <img src={asset('img/golf-2021-selfie.jpg')} alt="Golfers grinning for a selfie on the course" loading="lazy" class="aspect-square w-full rounded-card object-cover" />
+      </div>
+      <p class="absolute -bottom-5 left-5 inline-flex items-center gap-2 rounded-pill bg-amber-brand px-4 py-2 text-small font-bold text-charcoal shadow-lift">On the green every year since <Tbc>{since}</Tbc></p>
+    </div>
+    <div class="order-1 lg:order-2">
+      <p class="inline-flex rounded-pill bg-white/10 px-4 py-1.5 text-small font-semibold text-amber-brand ring-1 ring-white/15">Why we play</p>
+      <h2 class="mt-5 text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold leading-[1.05] tracking-tight text-balance">Every swing is for someone <span class="text-amber-brand">still waiting.</span></h2>
+      <p class="mt-5 max-w-[46ch] text-lead text-white/85">Around 2,000 Australians are waiting for a transplant. One donor can save up to 7 lives. Your day on the course keeps that conversation going.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={href} variant="amber" size="lg" external icon="ArrowUpRight">Register as a donor</Button>
+      </div>
+      <p class="mt-4 text-small text-white/60">Takes a minute. Do it before you tee off. Source: DonateLife, 2026.</p>
+    </div>
+  </div>
+</section>

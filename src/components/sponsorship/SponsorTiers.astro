@@ -1,0 +1,48 @@
+---
+/**
+ * Golf day sponsorship tiers. Phones: swipeable row, featured tier first with the next card peeking.
+ * md: 2 x 2. xl: one row of four. The featured tier gets the red treatment and a "Most popular" tag.
+ * Anything not yet confirmed is wrapped in <Tbc> (price) or a dashed TBC block (benefits).
+ */
+import Icon from '../Icon.astro';
+import Tbc from '../events/Tbc.astro';
+interface Tier { icon: string; kicker: string; title: string; price: string; per?: string; priceTbc?: boolean; line: string; points: string[]; pointsTbc?: boolean; cta: string; href: string; ctaTbc?: boolean; external?: boolean; featured?: boolean }
+interface Props { tiers: Tier[] }
+const { tiers } = Astro.props;
+---
+<ul class="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--spacing-gutter)] pt-4 pb-4 [scrollbar-width:none] scroll-px-[var(--spacing-gutter)] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4 xl:gap-5">
+  {tiers.map((t) => (
+    <li class:list={['relative flex w-[84%] shrink-0 snap-start flex-col rounded-card p-6 transition duration-300 ease-out-soft hover:-translate-y-1 sm:w-[60%] md:w-auto md:p-7',
+      t.featured ? 'order-first bg-red-700 text-white shadow-lift ring-4 ring-amber-brand xl:order-none xl:-my-3 xl:py-10' : 'bg-white text-charcoal shadow-card ring-1 ring-sand hover:shadow-lift']}>
+      {t.featured && <span class="absolute -top-3.5 left-6 rounded-pill bg-amber-brand px-3 py-1 text-small font-bold text-charcoal shadow-xs">Most popular</span>}
+      <span class:list={['flex h-12 w-12 items-center justify-center rounded-pill', t.featured ? 'bg-white text-red-700' : 'bg-red-50 text-red-600']}><Icon name={t.icon} size={24} /></span>
+      <p class:list={['mt-5 text-small font-semibold', t.featured ? 'text-amber-brand' : 'text-red-600']}>{t.kicker}</p>
+      <h3 class="mt-1 text-h3">{t.title}</h3>
+      <p class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span class="text-[clamp(1.75rem,2.6vw,2.25rem)] font-extrabold leading-none tracking-tight">{t.priceTbc ? <Tbc>{t.price}</Tbc> : t.price}</span>
+        {t.per && <span class:list={['text-small', t.featured ? 'text-white/80' : 'text-stone']}>{t.per}</span>}
+      </p>
+      <p class:list={['mt-4', t.featured ? 'text-white/90' : 'text-stone']}>{t.line}</p>
+      <ul class:list={['mt-5 space-y-2.5 text-small', t.pointsTbc && 'gol-tbc block p-3']} title={t.pointsTbc ? 'Placeholder: benefits to be confirmed' : undefined}>
+        {t.points.map((p) => <li class="flex gap-2"><Icon name="Check" size={18} class:list={['mt-0.5 shrink-0', t.featured ? 'text-amber-brand' : 'text-red-600']} />{p}</li>)}
+      </ul>
+      <div class="mt-auto pt-7">
+        {t.ctaTbc ? (
+          <Tbc note="Placeholder: Humanitix link to be confirmed">
+            <a href={t.href} class="flex h-12 w-full items-center justify-center gap-2 rounded-pill bg-amber-brand px-6 font-semibold text-charcoal transition-colors hover:bg-amber-300">{t.cta}<Icon name="ArrowUpRight" size={20} /></a>
+          </Tbc>
+        ) : (
+          <a href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined}
+            class:list={['flex h-12 w-full items-center justify-center gap-2 rounded-pill px-6 font-semibold transition-colors', t.featured ? 'bg-amber-brand text-charcoal hover:bg-amber-300' : 'ring-2 ring-inset ring-charcoal text-charcoal hover:bg-charcoal hover:text-white']}>
+            {t.cta}<Icon name="ArrowRight" size={20} />
+          </a>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  /* Tbc wrapper around a full-width button must be a block so the button keeps its width. */
+  li :global(.gol-tbc) { display: inline-block; }
+  li div > :global(.gol-tbc) { display: block; }
+</style>

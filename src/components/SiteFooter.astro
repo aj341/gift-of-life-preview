@@ -1,0 +1,41 @@
+---
+/** Footer. Charcoal band, reversed logo, quick links, socials, small print. */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { nav, social, donateLife, email, donateHref } from '../data/site';
+---
+<footer class="band bg-charcoal pb-10 pt-16 text-white">
+  <div class="wrap">
+    <div class="grid gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div>
+        <Logo variant="reversed" width={220} class="w-[200px] sm:w-[220px]" />
+        <p class="mt-6 max-w-[34ch] text-lead text-white/85">Celebrating organ donation, supporting the people it touches.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={donateLife} variant="amber" external icon="ArrowUpRight">Register as a donor</Button>
+          <Button href={donateHref} variant="outline" onDark>Donate</Button>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="text-small font-semibold text-amber-brand">Explore</h2>
+        <ul class="mt-4 space-y-2.5">
+          {nav.map((i) => <li><a href={i.href} class="text-white/90 hover:text-white hover:underline underline-offset-4">{i.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2 class="text-small font-semibold text-amber-brand">Say hello</h2>
+        <a href={`mailto:${email}`} class="mt-4 inline-flex items-center gap-2 text-white/90 hover:text-white"><Icon name="Mail" size={20} />{email}</a>
+        <ul class="mt-6 flex gap-3">
+          {Object.values(social).map((s) => (
+            <li><a href={s.href} target="_blank" rel="noopener" class="inline-flex h-12 w-12 items-center justify-center rounded-pill bg-white/10 transition-colors hover:bg-amber-brand hover:text-charcoal">
+              <Icon name={s.label} size={22} label={`${s.label}, opens in a new tab`} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-small text-white/70 md:flex-row md:items-center md:justify-between">
+      <p>Gift of Life Foundation · ABN to come · Donations of $2 or more are tax deductible</p>
+      <p><a href="#" class="hover:text-white">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>

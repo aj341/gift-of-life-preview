@@ -1,0 +1,42 @@
+---
+/**
+ * Button. One shape (pill), four variants, two sizes.
+ *  primary   red-600 + white      the one main action per section (Donate, Book your team)
+ *  secondary charcoal + white     second action beside a primary
+ *  amber     amber + charcoal     main action on charcoal or red bands, and the DonateLife link
+ *  outline   transparent + border quiet action; add onDark on dark/red/photo grounds
+ *  link      text + arrow         inline "Read more" style actions
+ * Renders <a> when href is set, otherwise <button>.
+ */
+import Icon from './Icon.astro';
+interface Props {
+  href?: string; variant?: 'primary' | 'secondary' | 'amber' | 'outline' | 'link';
+  size?: 'md' | 'lg'; icon?: string; iconLeft?: string; onDark?: boolean; external?: boolean;
+  type?: 'button' | 'submit'; class?: string; full?: boolean;
+}
+const { href, variant = 'primary', size = 'md', icon, iconLeft, onDark = false, external = false, type = 'button', class: cls = '', full = false } = Astro.props;
+
+const base = 'group inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-200 ease-out-soft active:translate-y-px disabled:opacity-50 disabled:pointer-events-none';
+const sizes = { md: 'h-12 px-6 text-[1rem] rounded-pill', lg: 'h-14 px-8 text-[1.0625rem] rounded-pill' };
+const variants = {
+  primary: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
+  secondary: 'bg-charcoal text-white hover:bg-charcoal-800',
+  amber: 'bg-amber-brand text-charcoal hover:bg-amber-300',
+  outline: onDark
+    ? 'text-white ring-2 ring-inset ring-white/80 hover:bg-white hover:text-charcoal'
+    : 'text-charcoal ring-2 ring-inset ring-charcoal hover:bg-charcoal hover:text-white',
+  link: onDark
+    ? 'h-auto px-0 text-white underline decoration-2 underline-offset-[6px] decoration-amber-brand hover:decoration-white'
+    : 'h-auto px-0 text-red-600 underline decoration-2 underline-offset-[6px] decoration-red-600/30 hover:decoration-red-600',
+};
+const classes = [base, variant === 'link' ? 'text-[1rem]' : sizes[size], variants[variant], full ? 'w-full' : '', cls].join(' ');
+const Tag = href ? 'a' : 'button';
+const arrow = icon ?? (variant === 'link' ? 'ArrowRight' : undefined);
+const extProps = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Tag class={classes} href={href} type={href ? undefined : type} {...extProps}>
+  {iconLeft && <Icon name={iconLeft} size={20} />}
+  <slot />
+  {arrow && <Icon name={arrow} size={20} class="transition-transform duration-200 group-hover:translate-x-0.5" />}
+  {external && <span class="sr-only"> (opens in a new tab)</span>}
+</Tag>

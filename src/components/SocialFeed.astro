@@ -1,0 +1,38 @@
+---
+/**
+ * Social feed block (News & media). The real site drops in a live embed (Behold or Elfsight, decision pending)
+ * into [data-feed]; until then these tiles show how the embed is framed: square posts, 6 up, follow buttons.
+ */
+import { asset } from '../lib/asset';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { social } from '../data/site';
+interface Post { image: string; alt: string; caption: string; network: 'Instagram' | 'Facebook' }
+interface Props { title: string; lead: string; posts: Post[] }
+const { title, lead, posts } = Astro.props;
+---
+<div>
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div>
+      <h2 class="text-h2">{title}</h2>
+      <p class="mt-3 max-w-[48ch] text-lead text-stone">{lead}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <Button href={social.instagram.href} external variant="secondary" iconLeft="Instagram" icon="">Follow {social.instagram.handle}</Button>
+      <Button href={social.facebook.href} external variant="outline" iconLeft="Facebook" icon="">Like us on Facebook</Button>
+    </div>
+  </div>
+  <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-feed>
+    {posts.map((p) => (
+      <li>
+        <a href={p.network === 'Instagram' ? social.instagram.href : social.facebook.href} target="_blank" rel="noopener" class="group relative block aspect-square overflow-hidden rounded-md bg-sand">
+          <img src={asset(p.image)} alt={p.alt} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <span class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-charcoal/85 to-transparent p-3 text-small text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <span class="line-clamp-3">{p.caption}</span>
+          </span>
+          <span class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-pill bg-white/90 text-charcoal"><Icon name={p.network} size={18} /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

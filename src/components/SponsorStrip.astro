@@ -1,0 +1,25 @@
+---
+/**
+ * Sponsor strip. Logos sit in equal white tiles, greyscale until hover, so mixed logo quality reads as one row.
+ * variant strip: one line with a "Become a sponsor" link (Home). wall: wrapping grid (Sponsorship page).
+ */
+import { asset } from '../lib/asset';
+import Button from './Button.astro';
+interface Sponsor { name: string; logo: string; href?: string }
+interface Props { sponsors: Sponsor[]; heading?: string; variant?: 'strip' | 'wall' }
+const { sponsors, heading = 'Proudly supported by', variant = 'strip' } = Astro.props;
+import { to } from '../data/site';
+---
+<div class:list={[variant === 'strip' && 'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10']}>
+  {variant === 'strip' && <p class="shrink-0 text-h3">{heading}</p>}
+  <ul class:list={['grid flex-1 gap-3', variant === 'strip' ? 'grid-cols-3 sm:grid-cols-6' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4']}>
+    {sponsors.map((s) => (
+      <li>
+        <a href={s.href ?? '#'} class:list={['group flex items-center justify-center rounded-md bg-white ring-1 ring-sand transition-shadow hover:shadow-card', variant === 'strip' ? 'h-24 p-3' : 'h-36 p-6']}>
+          <img src={asset(s.logo)} alt={s.name} loading="lazy" class="max-h-full w-auto object-contain grayscale transition duration-300 group-hover:grayscale-0" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  {variant === 'strip' && <Button href={to('sponsorship/')} variant="link" class="shrink-0">Become a sponsor</Button>}
+</div>

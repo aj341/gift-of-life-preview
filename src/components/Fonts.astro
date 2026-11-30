@@ -1,0 +1,10 @@
+---
+/** Poppins, self-hosted (latin, 400 to 800) from public/fonts. */
+import { asset } from '../lib/asset';
+const weights = [400, 500, 600, 700, 800];
+const css = weights.map((w) => `@font-face{font-family:"Poppins";font-style:normal;font-weight:${w};font-display:swap;src:url(${asset(`fonts/poppins-latin-${w}-normal.woff2`)}) format("woff2")}`).join('');
+---
+<link rel="preload" href={asset('fonts/poppins-latin-400-normal.woff2')} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={asset('fonts/poppins-latin-700-normal.woff2')} as="font" type="font/woff2" crossorigin />
+<style is:inline set:html={css}></style>
+<meta name="robots" content="noindex, nofollow" />

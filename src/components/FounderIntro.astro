@@ -1,0 +1,28 @@
+---
+/**
+ * Who we are. Photo panel with a pull quote card overlapping it, text alongside.
+ * Quotes are the person's own words, unchanged.
+ */
+import { asset } from '../lib/asset';
+import Button from './Button.astro';
+interface Props { title: string; body: string; cta: string; href: string; image: string; imageAlt: string; quote: string; by: string; role: string; avatar?: string }
+const { title, body, cta, href, image, imageAlt, quote, by, role, avatar } = Astro.props;
+---
+<div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+  <div class="relative pb-24 sm:pb-16 lg:order-last">
+    <img src={asset(image)} alt={imageAlt} loading="lazy" class="aspect-[4/3] w-full rounded-feature object-cover" />
+    <figure class="absolute inset-x-4 bottom-0 rounded-card bg-white p-5 shadow-lift sm:inset-x-auto sm:right-6 sm:max-w-[420px] md:p-6">
+      <blockquote class="text-[0.9375rem] leading-relaxed">“{quote}”</blockquote>
+      <figcaption class="mt-4 flex items-center gap-3">
+        {avatar && <img src={asset(avatar)} alt="" class="h-12 w-12 rounded-pill object-cover" />}
+        <span><span class="block font-semibold">{by}</span><span class="block text-small text-stone">{role}</span></span>
+      </figcaption>
+    </figure>
+  </div>
+  <div>
+    <p class="text-small font-semibold text-red-600">Who we are</p>
+    <h2 class="mt-3 text-h2 max-w-[16ch] text-balance">{title}</h2>
+    <p class="mt-5 max-w-[50ch] text-lead text-stone">{body}</p>
+    <div class="mt-8"><Button href={href} variant="secondary" size="lg" icon="ArrowRight">{cta}</Button></div>
+  </div>
+</div>

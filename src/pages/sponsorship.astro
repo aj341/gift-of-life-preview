@@ -24,22 +24,18 @@ const humanitix = 'https://events.humanitix.com/'; // TBC: real Humanitix event 
 const ask = (tier: string) => `mailto:${email}?subject=${encodeURIComponent(`${tier} enquiry: Charity Golf Challenge`)}`;
 
 const tiers = [
-  { icon: 'Crown', kicker: 'Naming partner', title: 'Major partner', price: 'Price TBC', priceTbc: true,
+  { icon: 'Crown', kicker: 'Naming partner', title: 'Event sponsor', price: '$5,000',
     line: 'Put your name on the whole day.', pointsTbc: true,
     points: ['Naming rights to the Charity Golf Challenge', 'Logo on all event signage and comms', 'A speaking spot on the day', 'A team of four on the course'],
-    cta: "Let's talk", href: ask('Major partner') },
-  { icon: 'Flag', kicker: 'Hole sponsor', title: 'Own a hole', price: '$990', per: 'to $2,000', featured: true,
+    cta: "Let's talk", href: ask('Event sponsor') },
+  { icon: 'Flag', kicker: 'Hole sponsor', title: 'Own a hole', price: '$2,000', per: 'per hole', featured: true,
     line: 'Your brand on a tee that every team plays.',
     points: ['Your signage on your own hole', 'Seen by every team, all day', 'Booked online in minutes'],
     cta: 'Sponsor a hole', href: humanitix, ctaTbc: true },
-  { icon: 'CarFront', kicker: 'On the move', title: 'Cart sponsor', price: 'Price TBC', priceTbc: true,
-    line: 'Your logo rides the course all afternoon.', pointsTbc: true,
-    points: ['Branding on every golf cart', 'Thanked on the day and online'],
-    cta: 'Enquire', href: ask('Cart sponsor') },
-  { icon: 'UtensilsCrossed', kicker: 'Hospitality', title: 'Lunch and drinks sponsor', price: 'Price TBC', priceTbc: true,
-    line: 'Host the moment everyone gathers.', pointsTbc: true,
-    points: ['Branding at lunch and the bar', 'A thank you from the stage', 'Thanked on the day and online'],
-    cta: 'Enquire', href: ask('Lunch and drinks sponsor') },
+  { icon: 'Beer', kicker: 'On the move', title: 'Drinks cart sponsor', price: '$1,000', per: 'per cart',
+    line: 'Two drinks carts on the course. Sponsor both and save $1,000.',
+    points: ["Branding of the drinks cart with your company's logo", 'Recognition in the event program and on social media'],
+    cta: 'Sponsor a cart', href: humanitix, ctaTbc: true },
 ];
 ---
 <html lang="en-AU">

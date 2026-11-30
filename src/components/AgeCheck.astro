@@ -1,6 +1,6 @@
 ---
 /**
- * "Can I donate?" age check. Type an age or drag the bar. The bar never runs out: hit the end and it keeps stretching.
+ * "Can I donate?" age check. Type an age or drag the bar. Hit the end and the bar stretches, up to a cap of 1000 (shown as "1000+").
  * Whatever you enter, the answer is yes (under 16s: yes, with family consent; online registration opens at 16).
  */
 import Icon from './Icon.astro';
@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
 <div class="gol-age rounded-feature bg-white p-6 shadow-card md:p-9" data-agecheck>
   <label for="age-input" class="text-small font-semibold text-stone">How old are you?</label>
   <div class="mt-2 flex items-end gap-3">
-    <input id="age-input" type="number" inputmode="numeric" min="0" value="42"
+    <input id="age-input" type="text" inputmode="numeric" maxlength="5" value="42"
       class="w-[3.2ch] min-w-[2ch] bg-transparent text-[clamp(4rem,10vw,6.5rem)] font-extrabold leading-none tracking-[-0.05em] text-charcoal outline-none [appearance:textfield] focus:text-red-600 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
       aria-describedby="age-answer" data-age-input />
     <span class="pb-3 text-h3 text-stone">years</span>
@@ -17,9 +17,9 @@ import Icon from './Icon.astro';
   <div class="relative mt-6">
     <input type="range" min="0" max="100" value="42" step="1" aria-label="Drag to set your age" class="gol-range w-full" data-age-range />
     <div class="mt-2 flex justify-between text-small font-medium text-stone" aria-hidden="true">
-      <span>0</span><span data-age-mid>50</span><span class="flex items-center gap-1"><span data-age-max>100</span><Icon name="ArrowRight" size={14} /><Icon name="Infinity" size={18} class="text-red-600" /></span>
+      <span>0</span><span data-age-mid>50</span><span class="flex items-center gap-1"><span data-age-max>100</span><span data-age-arrow class="inline-flex"><Icon name="ArrowRight" size={14} /></span></span>
     </div>
-    <p class="mt-1 h-5 text-small font-semibold text-red-600 opacity-0 transition-opacity" data-age-stretch>Keep pulling. It doesn't stop.</p>
+    <p class="mt-1 h-5 text-small font-semibold text-red-600 opacity-0 transition-opacity" data-age-stretch>Keep pulling.</p>
   </div>
 
   <div id="age-answer" class="mt-4 rounded-card bg-red-50 p-5 md:p-6" role="status" aria-live="polite">
@@ -51,6 +51,7 @@ import Icon from './Icon.astro';
     const yes = el.querySelector('[data-age-yes]'), line = el.querySelector('[data-age-line]');
     const maxL = el.querySelector('[data-age-max]'), midL = el.querySelector('[data-age-mid]'), stretch = el.querySelector('[data-age-stretch]');
     let last = '';
+    const CAP = 1000;
     const answer = (a) => {
       if (isNaN(a)) return ['Yes.', 'Pop in any age. The answer is still yes.'];
       if (a < 16) return ['Yes.', 'Under 16s can be donors too, with their family’s consent. You can register online from 16.'];
@@ -58,23 +59,30 @@ import Icon from './Icon.astro';
       if (a < 80) return ['Yes.', 'Absolutely. Age isn’t what decides it.'];
       if (a < 100) return ['Yes.', 'People over 80 have become donors. Register today.'];
       if (a < 130) return ['Yes.', 'Really. There’s no upper age limit.'];
-      return ['Still yes.', 'Impressive. And there’s still no upper age limit.'];
+      if (a < CAP) return ['Still yes.', 'Impressive. And there’s still no upper age limit.'];
+      return ['Still yes.', 'Alright, legend. 1000+ and the answer is still yes.'];
     };
-    const paint = () => { range.style.setProperty('--p', (range.value / range.max * 100) + '%'); maxL.textContent = range.max; midL.textContent = Math.round(range.max / 2); };
+    const arrow = el.querySelector('[data-age-arrow]');
+    const fmt = (a) => (a >= CAP ? CAP + '+' : String(a));
+    const paint = () => { const m = +range.max; range.style.setProperty('--p', (range.value / m * 100) + '%'); maxL.textContent = fmt(m); midL.textContent = Math.round(m / 2); if (arrow) arrow.style.display = m >= CAP ? 'none' : ''; };
     const show = (a) => {
       const [y, l] = answer(a);
       line.textContent = l;
       if (y + l !== last) { yes.textContent = y; yes.classList.remove('pop'); void yes.offsetWidth; yes.classList.add('pop'); last = y + l; }
-      input.style.width = Math.max(2, String(isNaN(a) ? '' : a).length + 0.4) + 'ch';
+      input.style.width = Math.max(2, (isNaN(a) ? '' : fmt(a)).length + 0.4) + 'ch';
     };
     range.addEventListener('input', () => {
       let v = +range.value;
-      if (v >= +range.max) { range.max = Math.round(+range.max * 1.5); range.value = v; stretch.style.opacity = 1; setTimeout(() => (stretch.style.opacity = 0), 1800); }
-      input.value = v; paint(); show(v);
+      if (v >= +range.max && +range.max < CAP) { range.max = Math.min(CAP, Math.round(+range.max * 1.5)); range.value = v; stretch.style.opacity = 1; setTimeout(() => (stretch.style.opacity = 0), 1800); }
+      input.value = fmt(v); paint(); show(v);
     });
     input.addEventListener('input', () => {
-      const v = parseInt(input.value, 10);
-      if (!isNaN(v)) { if (v > +range.max) range.max = Math.ceil(v * 1.2 / 10) * 10; range.value = Math.max(0, v); }
+      let v = parseInt(input.value.replace(/\D/g, ''), 10);
+      if (!isNaN(v)) {
+        if (v >= CAP) { v = CAP; input.value = fmt(CAP); }
+        if (v > +range.max) range.max = Math.min(CAP, Math.ceil(v * 1.2 / 10) * 10);
+        range.value = Math.max(0, v);
+      }
       paint(); show(v);
     });
     paint(); show(+input.value);

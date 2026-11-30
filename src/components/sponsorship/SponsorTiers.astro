@@ -10,7 +10,7 @@ interface Tier { icon: string; kicker: string; title: string; price: string; per
 interface Props { tiers: Tier[] }
 const { tiers } = Astro.props;
 ---
-<ul class="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--spacing-gutter)] pt-4 pb-4 [scrollbar-width:none] scroll-px-[var(--spacing-gutter)] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4 xl:gap-5">
+<ul class="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--spacing-gutter)] pt-4 pb-4 [scrollbar-width:none] scroll-px-[var(--spacing-gutter)] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3 xl:gap-5">
   {tiers.map((t) => (
     <li class:list={['relative flex w-[84%] shrink-0 snap-start flex-col rounded-card p-6 transition duration-300 ease-out-soft hover:-translate-y-1 sm:w-[60%] md:w-auto md:p-7',
       t.featured ? 'order-first bg-red-700 text-white shadow-lift ring-4 ring-amber-brand xl:order-none xl:-my-3 xl:py-10' : 'bg-white text-charcoal shadow-card ring-1 ring-sand hover:shadow-lift']}>

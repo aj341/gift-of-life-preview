@@ -53,7 +53,7 @@ const includes = [
       focus="50% 55%" focusMobile="58% 55%">
       <Button href={humanitix} size="lg" variant="amber" external icon="ArrowUpRight">Book your team</Button>
       <Button href="#sponsor" size="lg" variant="outline" onDark class="!hidden sm:!inline-flex">Sponsor a hole</Button>
-      <HeroFacts slot="foot" dateIso="2027-02-24T11:30:00+11:00" dateShort="24 Feb 2027" venue="St Michael's, Little Bay" format="Ambrose, teams of 4" />
+      <HeroFacts slot="foot" dateIso="2027-02-10T11:30:00+11:00" dateShort="Wed 10 Feb 2027" venue="St Michael's, Little Bay" format="Ambrose, teams of 4" />
     </HeroCinematic>
 
     <!-- 1. Sell: four ways in -->
@@ -65,18 +65,18 @@ const includes = [
           <p class="mt-3 text-lead text-stone">Bring a team, come solo or put your brand on the course. Booking takes two minutes on Humanitix.</p>
         </div>
         <TicketOptions options={[
-          { kicker: 'Team of four', title: 'Book a team', price: '$1,300', per: 'per team', priceTbc: true, featured: true,
+          { kicker: 'Team of four', title: 'Book a team', price: '$1,300', per: 'per team', featured: true,
             line: 'Your crew, your cart, one great day out.', points: ['Four players, two carts', 'Everything below, for all four', 'Great for client days'],
             cta: 'Book your team', href: humanitix, image: 'img/hero-team-carts-m.jpg', imageAlt: 'A team of four golfers standing in front of their golf carts', focus: '50% 55%' },
-          { kicker: 'Single player', title: 'Come solo', price: '$325', per: 'per person', priceTbc: true,
+          { kicker: 'Single player', title: 'Come solo', price: '$325', per: 'per person',
             line: "Book one spot and we'll team you up.", points: ['Full day, all inclusions', 'Meet a new foursome', 'All golf levels welcome'],
             cta: 'Book a spot', href: humanitix, image: 'img/golf-2021-team.jpg', imageAlt: 'Four golfers on the tee with the ocean behind them', focus: '50% 40%' },
-          { kicker: 'Hole sponsor', title: 'Own a hole', price: '$990+', per: 'up to $2,000',
+          { kicker: 'Hole sponsor', title: 'Own a hole', price: '$2,000', per: 'per hole',
             line: 'Your brand on a tee that every team plays.', points: ['Signage on your hole', 'Thanked on the day and online', 'Higher tiers add players'],
             cta: 'Sponsor a hole', href: humanitix, image: 'img/golf-putt.jpg', imageAlt: 'Golfers putting on a green lined with Gift of Life flags', focus: '50% 60%' },
-          { kicker: 'Golf cart', title: 'Hire a cart', price: '$250', per: 'per cart', priceTbc: true,
-            line: 'Want a cart to yourself? Add one to your booking.', points: ['Book it with your tickets', 'Waiting at check-in', 'Every dollar goes to the cause'],
-            cta: 'Book a cart', href: humanitix, image: 'img/golf-2024-cart.jpg', imageAlt: 'Golfers smiling from their golf carts outside the pro shop', focus: '40% 50%' },
+          { kicker: 'Drinks cart sponsor', title: 'Brand a drinks cart', price: '$1,000', per: 'per cart',
+            line: 'Two drinks carts on the course. Sponsor both and save $1,000.', points: ['Your logo on the drinks cart', 'Recognition in the event program', 'Thanked on social media'],
+            cta: 'Sponsor a cart', href: humanitix, image: 'img/golf-2024-cart.jpg', imageAlt: 'Golfers smiling from their golf carts outside the pro shop', focus: '40% 50%' },
         ]} />
         <p class="mt-6 flex items-center gap-2 text-small text-stone"><Icon name="ShieldCheck" size={18} class="shrink-0 text-success" />Secure booking through Humanitix. Every dollar goes to the Gift of Life Foundation.</p>
       </div>
